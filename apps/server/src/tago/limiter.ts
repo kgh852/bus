@@ -1,4 +1,5 @@
 const CONCURRENCY = 3;
+const START_GAP_MS = 200;
 const FIRST_PAUSE_MS = 5_000;
 const LONGEST_PAUSE_MS = 60_000;
 
@@ -7,11 +8,14 @@ export class Limiter {
   private readonly waiting: (() => void)[] = [];
   private pausedUntil = 0;
   private nextPauseMs = FIRST_PAUSE_MS;
+  private nextStart = 0;
+
+  constructor(private readonly startGapMs = START_GAP_MS) {}
 
   async run<T>(job: () => Promise<T>): Promise<T> {
     await this.takePlace();
     try {
-      await this.waitForPause();
+      await this.waitForTurn();
       return await job();
     } finally {
       this.running--;
@@ -37,9 +41,14 @@ export class Limiter {
     this.running++;
   }
 
-  private async waitForPause(): Promise<void> {
-    for (let left = this.pausedUntil - Date.now(); left > 0; left = this.pausedUntil - Date.now()) {
-      await new Promise((resolve) => setTimeout(resolve, left));
+  private async waitForTurn(): Promise<void> {
+    for (let now = Date.now(); ; now = Date.now()) {
+      const start = Math.max(this.pausedUntil, this.nextStart);
+      if (now >= start) {
+        this.nextStart = now + this.startGapMs;
+        return;
+      }
+      await new Promise((resolve) => setTimeout(resolve, start - now));
     }
   }
 }

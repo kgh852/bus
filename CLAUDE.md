@@ -63,7 +63,8 @@ Non-obvious findings. Add one line when something surprises you; delete it when 
 - TAGO's own dataset page shows an old address. `BusLcInfo`, `BusRouteInfo` and `ArvlInfo` with `GetXxx`
   work; `BusLcInfoInqireService` answers 403 to our key, and a lowercase `getXxx` answers 400.
 - TAGO sends numbers as strings in some services and as numbers in others.
-- 8 calls at a time get HTTP 429 even with most of the daily limit left; 3 mostly work.
+- TAGO also allows only 10 calls a second. That 429 carries `X-RateLimit-Limit: 10` and `Remaining: 0` in the
+  same headers as the daily limit, so only answers with status 200 tell the calls left today.
 - `X-RateLimit-Remaining` is per operation.
 - A bus's `nodeord` is often not in the route's stop list and can be hundreds of metres off. Use it for
   direction, coordinates for position.

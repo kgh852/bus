@@ -6,6 +6,7 @@ import { CatalogService } from './catalog/catalog.service.js';
 import { CatalogStore } from './catalog/catalog.store.js';
 import { CollectorService } from './collector/collector.service.js';
 import { loadConfig } from './config/config.js';
+import { LiveStreams } from './live/live.streams.js';
 import { createLogger } from './ops/logger.js';
 import { Metrics } from './ops/metrics.js';
 import { createOpsServer } from './ops/ops.server.js';
@@ -19,6 +20,7 @@ async function main(): Promise<void> {
     forceCloseConnections: true,
   });
   app.disable('x-powered-by');
+  app.set('trust proxy', config.trustedProxies);
   const metrics = app.get(Metrics);
   const readiness = app.get(Readiness);
   app.use(metrics.observeHttp);
@@ -36,6 +38,7 @@ async function main(): Promise<void> {
     logger.log(`stopping on ${signal}`);
     readiness.setDraining();
     collector.stop();
+    app.get(LiveStreams).close();
     catalog.stop();
     await app.close();
     await app.get(CatalogStore).close();
