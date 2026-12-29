@@ -1,0 +1,6 @@
+{"level":"log","pid":236516,"timestamp":1798511246812,"message":"Starting Nest application...","context":"NestFactory"}
+{"level":"log","pid":236516,"timestamp":1798511246820,"message":"AppModule dependencies initialized","context":"InstanceLoader"}
+{"level":"log","pid":236516,"timestamp":1798511246827,"message":"CatalogController {/api/catalog}:","context":"RoutesResolver"}
+{"level":"log","pid":236516,"timestamp":1798511246828,"message":"Mapped {/api/catalog, GET} route","context":"RouterExplorer"}
+{"level":"log","pid":236516,"timestamp":1798511246829,"message":"Nest application successfully started","context":"NestApplication"}
+{"level":"log","pid":236516,"timestamp":1798511246833,"message":"listening on 18080, ops on 18090"}

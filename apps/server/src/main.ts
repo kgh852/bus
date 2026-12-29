@@ -2,6 +2,8 @@ import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module.js';
+import { CatalogService } from './catalog/catalog.service.js';
+import { CatalogStore } from './catalog/catalog.store.js';
 import { loadConfig } from './config/config.js';
 import { createLogger } from './ops/logger.js';
 import { Metrics } from './ops/metrics.js';
@@ -11,7 +13,7 @@ import { Readiness } from './ops/readiness.js';
 async function main(): Promise<void> {
   const config = loadConfig(process.env);
   const logger = createLogger(config.logLevel);
-  const app = await NestFactory.create<NestExpressApplication>(AppModule.create(config), {
+  const app = await NestFactory.create<NestExpressApplication>(AppModule.create(config, logger), {
     logger,
     forceCloseConnections: true,
   });
@@ -23,13 +25,16 @@ async function main(): Promise<void> {
   const ops = createOpsServer(metrics, readiness);
   ops.listen(config.opsPort);
   await app.listen(config.port);
-  readiness.setReady();
+  const catalog = app.get(CatalogService);
+  catalog.start();
   logger.log(`listening on ${config.port}, ops on ${config.opsPort}`);
 
   const stop = async (signal: string) => {
     logger.log(`stopping on ${signal}`);
     readiness.setDraining();
+    catalog.stop();
     await app.close();
+    await app.get(CatalogStore).close();
     process.exit(0);
   };
   process.once('SIGTERM', stop);
