@@ -25,6 +25,13 @@ export interface LiveSource {
 const TICK_MS = 100;
 const SHORTEST_GAP_MS = 30_000;
 const LONGEST_GAP_MS = 10 * 60_000;
+const FAILURES = 2;
+const FAILING_MS = 30_000;
+
+interface Trouble {
+  failures: number;
+  since: number;
+}
 
 export class CollectorService {
   private readonly state: ScheduleState = {
@@ -38,7 +45,10 @@ export class CollectorService {
     arrivalsMs: null,
     blocked: false,
     sweptAt: null,
+    focusedAt: null,
+    arrivedAt: null,
   };
+  private readonly trouble = new Map<Job['kind'], Trouble>();
   private paths = new Map<string, RoutePath>();
   private catalogVersion = '';
   private timer: NodeJS.Timeout | undefined;
@@ -102,11 +112,19 @@ export class CollectorService {
     const position = positionIntervals(this.source.budget('positions'), sweepMs, focusMs);
     this.state.position = position;
     this.state.arrivalsMs = arrivalInterval(this.source.budget('arrivals'));
+    const unavailable = this.state.blocked || this.failing('positions');
     this.live.setStatus({
-      state: this.state.blocked ? 'unavailable' : position ? 'live' : 'exhausted',
+      state: unavailable ? 'unavailable' : position ? 'live' : 'exhausted',
       sweepMs: position?.sweepMs ?? null,
       focusMs: position?.focusMs ?? null,
+      arrivals: !this.state.blocked && this.state.arrivalsMs !== null && !this.failing('arrivals'),
     });
+  }
+
+  private failing(kind: Job['kind']): boolean {
+    const trouble = this.trouble.get(kind);
+    if (!trouble) return false;
+    return trouble.failures >= FAILURES && Date.now() - trouble.since >= FAILING_MS;
   }
 
   private oldestAge(now: number): number {
@@ -118,23 +136,29 @@ export class CollectorService {
     try {
       if (job.kind === 'positions') await this.fetchPositions(job.id);
       else await this.fetchArrivals(job.id);
-      this.state.blocked = false;
+      this.trouble.delete(job.kind);
+      if (job.kind === 'positions') this.state.blocked = false;
     } catch (error) {
-      this.failed(error);
+      this.failed(job.kind, error);
     } finally {
       this.state.inFlight.delete(job.id);
     }
   }
 
-  private failed(error: unknown): void {
+  private failed(kind: Job['kind'], error: unknown): void {
+    const { failures, since } = this.trouble.get(kind) ?? { failures: 0, since: Date.now() };
+    this.trouble.set(kind, { failures: failures + 1, since });
     if (!(error instanceof TagoError)) {
       this.log.error(`collector failed: ${(error as Error).message}`);
       return;
     }
-    if (error.kind === 'key' && !this.state.blocked) {
-      this.state.blocked = true;
-      this.log.error('tago rejects the key, collection stopped');
+    if (error.kind !== 'key') return;
+    if (kind === 'arrivals') {
+      if (failures === 0) this.log.error('tago rejects the key for arrivals');
+      return;
     }
+    if (!this.state.blocked) this.log.error('tago rejects the key, collection stopped');
+    this.state.blocked = true;
   }
 
   private async fetchPositions(routeId: string): Promise<void> {

@@ -18,6 +18,7 @@ export interface RoutePath {
 const METRES_PER_DEGREE = 111_195;
 const SEGMENTS_AROUND = 3;
 const FARTHEST_METRES = 300;
+const METRES_PER_SEGMENT_OFF = 15;
 
 export function distance(a: LatLng, b: LatLng): number {
   const { x, y } = offset(a, b);
@@ -38,15 +39,16 @@ export function buildPath(route: Route, stops: Map<string, Stop>): RoutePath {
 
 export function place(path: RoutePath, position: LatLng & { order: number }): number | null {
   const center = segmentOf(path, (point) => point.order <= position.order);
-  let nearest = FARTHEST_METRES;
+  let least = Number.POSITIVE_INFINITY;
   let metres: number | null = null;
   for (let i = center - SEGMENTS_AROUND; i <= center + SEGMENTS_AROUND; i++) {
     const start = path.points[i];
     const end = path.points[i + 1];
     if (!start || !end) continue;
     const projected = project(start, end, position);
-    if (projected.away > nearest) continue;
-    nearest = projected.away;
+    const cost = projected.away + METRES_PER_SEGMENT_OFF * Math.abs(i - center);
+    if (projected.away > FARTHEST_METRES || cost > least) continue;
+    least = cost;
     metres = projected.metres;
   }
   return metres;

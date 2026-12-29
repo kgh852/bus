@@ -96,3 +96,17 @@ it('does nothing after closing', () => {
   expect(view.catalogVersion).not.toBe('late');
   expect(FakeEventSource.all).toHaveLength(1);
 });
+
+it('opens a new stream when nothing has come for 50 seconds', () => {
+  start();
+  source().send('snapshot', snapshot());
+  vi.advanceTimersByTime(40_000);
+  source().send('beat', 0);
+  vi.advanceTimersByTime(49_999);
+  expect(FakeEventSource.all).toHaveLength(1);
+  vi.advanceTimersByTime(1);
+  expect(view.connected).toBe(false);
+  expect(FakeEventSource.open).toHaveLength(0);
+  vi.advanceTimersByTime(5_000);
+  expect(FakeEventSource.open).toHaveLength(1);
+});

@@ -83,6 +83,7 @@ export class BusStore {
       this.state.view,
       (view) => this.takeView(view),
       this.SourceClass,
+      () => void this.refreshCatalog(FIRST_RETRY_MS),
     );
   }
 

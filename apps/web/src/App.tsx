@@ -18,7 +18,7 @@ const NOWHERE = { routeId: null, stopId: null };
 
 export function App() {
   const { index, view, selection, paused } = useSyncExternalStore(store.subscribe, store.read);
-  const [buses, setBuses] = useState(0);
+  const [buses, setBuses] = useState<number | null>(null);
   const [text, setText] = useState('');
   const [here, setHere] = useState<LatLng | null>(null);
   const [listing, setListing] = useState(false);
@@ -175,7 +175,7 @@ export function App() {
         )}
         <div className="details">{details()}</div>
       </section>
-      <StatusBar view={view} buses={buses} />
+      <StatusBar view={view} buses={buses} routes={index?.routes.size ?? 0} />
       {paused && (
         <div className="paused" role="alertdialog" aria-label="멈춤">
           <p>오래 움직임이 없어서 위치 받기를 멈췄어요</p>

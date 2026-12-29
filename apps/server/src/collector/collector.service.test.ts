@@ -32,6 +32,7 @@ class FakeTago {
   calls: string[] = [];
   buses = new Map<string, BusPosition[]>();
   error: TagoError | null = null;
+  arrivalsError: TagoError | null = null;
   left: Partial<Record<Operation, Budget>> = {};
   async positions(id: string) {
     this.calls.push(id);
@@ -40,6 +41,7 @@ class FakeTago {
   }
   async arrivals(id: string): Promise<Arrival[]> {
     this.calls.push(id);
+    if (this.arrivalsError) throw this.arrivalsError;
     return [{ routeId: 'r1', plate: 'p', seconds: 60, stopsLeft: 1, lowFloor: false }];
   }
   budget(operation: Operation) {
@@ -121,7 +123,7 @@ describe('CollectorService', () => {
     await wait(1);
     const before = route('r1');
     tago.error = new TagoError('positions', 'network');
-    await wait(60);
+    await wait(20);
     expect(route('r1')).toEqual(before);
     expect(live.status().state).toBe('live');
   });
@@ -149,15 +151,57 @@ describe('CollectorService', () => {
     expect(live.status().state).toBe('live');
   });
 
+  it('says so when TAGO stops answering, keeps trying, and recovers', async () => {
+    tago.buses.set('r1', [bus('p', 1000)]);
+    viewers.add({ routeId: 'r1', stopId: null });
+    await wait(10);
+    expect(live.status().state).toBe('live');
+    tago.error = new TagoError('positions', 'timeout');
+    await wait(9);
+    expect(live.status().state).toBe('live');
+    const before = tago.calls.length;
+    await wait(90);
+    expect(live.status().state).toBe('unavailable');
+    expect(tago.calls.length).toBeGreaterThan(before + 10);
+    tago.error = null;
+    await wait(10);
+    expect(live.status().state).toBe('live');
+  });
+
+  it('reports arrivals that do not come, without stopping positions', async () => {
+    viewers.add({ routeId: 'r1', stopId: 's1' });
+    await wait(2);
+    expect(live.status().arrivals).toBe(true);
+    tago.arrivalsError = new TagoError('arrivals', 'key');
+    await wait(100);
+    expect(live.status()).toMatchObject({ state: 'live', arrivals: false });
+    tago.arrivalsError = null;
+    await wait(40);
+    expect(live.status().arrivals).toBe(true);
+    tago.left.arrivals = { remaining: 0, limit: 10_000 };
+    await wait(1);
+    expect(live.status()).toMatchObject({ state: 'live', arrivals: false });
+  });
+
   it('reports an empty budget and starts again after the reset', async () => {
     viewers.add({ routeId: null, stopId: null });
     await wait(5);
     tago.left.positions = { remaining: 150, limit: 10_000 };
     await wait(1);
-    expect(live.status()).toEqual({ state: 'exhausted', sweepMs: null, focusMs: null });
+    expect(live.status()).toEqual({
+      state: 'exhausted',
+      sweepMs: null,
+      focusMs: null,
+      arrivals: true,
+    });
     tago.left.positions = { remaining: 9_999, limit: 10_000 };
     await wait(1);
-    expect(live.status()).toEqual({ state: 'live', sweepMs: 180_000, focusMs: 5_000 });
+    expect(live.status()).toEqual({
+      state: 'live',
+      sweepMs: 180_000,
+      focusMs: 5_000,
+      arrivals: true,
+    });
     expect(changes.filter((change) => change.type === 'status')).toHaveLength(3);
   });
 

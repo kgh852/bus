@@ -69,7 +69,7 @@ export function BusMap({ store, here, move, onBus, onStop, onCount }: Props) {
       if (stopped || !container.current) return;
       const created = createMap(container.current, style);
       map = created;
-      created.on('load', () => {
+      created.once('style.load', () => {
         addBusLayers(created);
         const motion = new BusMotion();
         const places = new Places(created);

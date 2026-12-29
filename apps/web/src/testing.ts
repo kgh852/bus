@@ -23,7 +23,7 @@ export const catalog = (version = 'v1'): Catalog => ({
   })),
 });
 
-export const LIVE: LiveStatus = { state: 'live', sweepMs: 180_000, focusMs: 5_000 };
+export const LIVE: LiveStatus = { state: 'live', sweepMs: 180_000, focusMs: 5_000, arrivals: true };
 
 export const positions = (routeId: string, metres: number, fetchedAt: number): RoutePositions => ({
   routeId,

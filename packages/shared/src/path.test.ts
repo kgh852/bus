@@ -36,6 +36,11 @@ describe('place', () => {
     expect(place(path, { ...at(1000, 0), order: 1 })).toBeCloseTo(1000, 0);
   });
 
+  it('trusts the order over a few metres of noise near the turn', () => {
+    expect(place(path, { ...at(1000, 8), order: 7 })).toBeCloseTo(1000, 0);
+    expect(place(path, { ...at(1000, 2), order: 15 })).toBeCloseTo(1410, 0);
+  });
+
   it('uses the ends for an order outside the list', () => {
     expect(place(path, { ...at(100, 10), order: 30 })).toBeCloseTo(2310, 0);
     expect(place(path, { ...at(100, 0), order: 0 })).toBeCloseTo(100, 0);
