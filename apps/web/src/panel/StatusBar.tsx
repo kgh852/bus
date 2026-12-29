@@ -1,13 +1,9 @@
-import { useEffect, useState } from 'react';
 import type { LiveView } from '../api/live.js';
 import { statusText } from './status.js';
+import { useNow } from './useNow.js';
 
 export function StatusBar({ view, buses }: { view: LiveView; buses: number }) {
-  const [now, setNow] = useState(Date.now);
-  useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), 1_000);
-    return () => clearInterval(timer);
-  }, []);
+  const now = useNow();
   const { summary, note } = statusText(view, buses, now + view.clockOffset);
   return (
     <footer className="status">

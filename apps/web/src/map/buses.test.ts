@@ -49,11 +49,31 @@ describe('BusMotion', () => {
     expect(at(NOW + 20_000)[0]?.properties.kind).toBe('estimated');
   });
 
+  it.each(['exhausted', 'unavailable'] as const)(
+    'leaves buses where they were seen when %s',
+    (state) => {
+      put('r1', 1000, NOW);
+      view = { ...view, status: { state, sweepMs: null, focusMs: null } };
+      expect(metresFrom(1000, NOW + 300_000)).toBeLessThan(1);
+      expect(at(NOW + 300_000)[0]?.properties.kind).toBe('estimated');
+    },
+  );
+
+  it('finds where a vehicle is drawn by its plate', () => {
+    put('r1', 1000, NOW);
+    at(NOW);
+    const found = motion.find('r1', '경남r1');
+    expect(found && distance(found, east(1000))).toBeLessThan(1);
+    expect(motion.find('r1', 'other')).toBeNull();
+  });
+
   it('fades the buses of other routes when one is chosen', () => {
     put('r1', 1000, NOW);
     put('r2', 2000, NOW);
     const faded = at(NOW, { routeId: 'r2', stopId: null }).map((bus) => bus.properties.faded);
     expect(faded).toEqual([true, false]);
+    const chosen = at(NOW, { routeId: 'r2', stopId: null }).map((bus) => bus.properties.chosen);
+    expect(chosen).toEqual([false, true]);
   });
 
   it('glides to a new position near by', () => {

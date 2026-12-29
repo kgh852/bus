@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { catalog, FakeEventSource, snapshot } from '../testing.js';
+import { catalog, FakeEventSource, positions, snapshot } from '../testing.js';
 import { BusStore } from './store.js';
 
 let version: string;
@@ -66,4 +66,89 @@ it('tries again when the catalog cannot be loaded', async () => {
   failing = false;
   await vi.advanceTimersByTimeAsync(5_000);
   expect(store.state.index).not.toBeNull();
+});
+
+const choose = (routeId: string | null, stopId: string | null = null) =>
+  store.select({ routeId, stopId });
+
+it('opens the stream only with a catalog and drops unknown choices from the address', async () => {
+  failing = true;
+  choose('gone', 's1');
+  store.start();
+  await settle();
+  expect(FakeEventSource.all).toHaveLength(0);
+  failing = false;
+  await vi.advanceTimersByTimeAsync(5_000);
+  expect(FakeEventSource.open.map((source) => source.url)).toEqual(['/api/live?stop=s1']);
+  expect(store.state.selection).toEqual({ routeId: null, stopId: 's1' });
+});
+
+it('keeps one stream for the last of many quick choices', async () => {
+  store.start();
+  await settle();
+  for (const id of ['r1', 'r2', 'r1', 'r2', 'r1']) {
+    choose(id);
+    await vi.advanceTimersByTimeAsync(100);
+  }
+  expect(store.state.selection.routeId).toBe('r1');
+  await vi.advanceTimersByTimeAsync(200);
+  expect(FakeEventSource.all).toHaveLength(2);
+  expect(FakeEventSource.open.map((source) => source.url)).toEqual(['/api/live?route=r1']);
+});
+
+it('keeps the buses on the map while the stream changes', async () => {
+  store.start();
+  await settle();
+  FakeEventSource.all[0]?.send(
+    'snapshot',
+    snapshot({ positions: [positions('r1', 100, Date.now())] }),
+  );
+  choose('r1');
+  await vi.advanceTimersByTimeAsync(200);
+  expect(store.state.view.positions.size).toBe(1);
+});
+
+it('has no open stream while paused, whatever is chosen', async () => {
+  store.start();
+  await settle();
+  store.pause();
+  expect(store.state.paused).toBe(true);
+  expect(FakeEventSource.open).toHaveLength(0);
+  choose('r1');
+  await vi.advanceTimersByTimeAsync(1_000);
+  expect(FakeEventSource.open).toHaveLength(0);
+  store.resume();
+  expect(FakeEventSource.open.map((source) => source.url)).toEqual(['/api/live?route=r1']);
+  store.resume();
+  expect(FakeEventSource.open).toHaveLength(1);
+});
+
+it('stays paused when the catalog arrives late', async () => {
+  store.start();
+  store.pause();
+  await settle();
+  expect(FakeEventSource.open).toHaveLength(0);
+});
+
+it('ignores an unknown choice once the catalog is there', async () => {
+  store.start();
+  await settle();
+  choose('gone', 's1');
+  expect(store.state.selection).toEqual({ routeId: null, stopId: 's1' });
+});
+
+it('forgets the arrivals of the stop chosen before', async () => {
+  store.start();
+  await settle();
+  choose(null, 's1');
+  await vi.advanceTimersByTimeAsync(200);
+  const arrivals = { stopId: 's1', fetchedAt: Date.now(), arrivals: [] };
+  FakeEventSource.open[0]?.send('snapshot', snapshot({ arrivals }));
+  expect(store.state.view.arrivals).toEqual(arrivals);
+  choose(null, 's2');
+  expect(store.state.view.arrivals).toBeNull();
+  FakeEventSource.open[0]?.send('positions', positions('r1', 0, Date.now()));
+  expect(store.state.view.arrivals).toBeNull();
+  await vi.advanceTimersByTimeAsync(200);
+  expect(store.state.view.arrivals).toBeNull();
 });
