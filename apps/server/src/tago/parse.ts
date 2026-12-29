@@ -93,17 +93,30 @@ const envelope = z.object({
   }),
 });
 
+const fault = z.object({
+  OpenAPI_ServiceResponse: z.object({
+    cmmMsgHeader: z.object({ returnReasonCode: z.string() }),
+  }),
+});
+
+export function readReasonCode(body: string): string | null {
+  const parsed = fault.safeParse(toJson(body));
+  return parsed.success ? parsed.data.OpenAPI_ServiceResponse.cmmMsgHeader.returnReasonCode : null;
+}
+
 const SUCCESS = '00';
 
 export function readItems(body: string): unknown[] | null {
-  let json: unknown;
-  try {
-    json = JSON.parse(body);
-  } catch {
-    return null;
-  }
-  const parsed = envelope.safeParse(json);
+  const parsed = envelope.safeParse(toJson(body));
   if (!parsed.success || parsed.data.response.header.resultCode !== SUCCESS) return null;
   const { item } = parsed.data.response.body.items;
   return Array.isArray(item) ? item : [item];
+}
+
+function toJson(body: string): unknown {
+  try {
+    return JSON.parse(body);
+  } catch {
+    return null;
+  }
 }

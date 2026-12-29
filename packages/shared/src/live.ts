@@ -14,3 +14,10 @@ export interface Snapshot {
   arrivals: StopArrivals | null;
   status: LiveStatus;
 }
+
+const MINUTE = 60_000;
+
+export function staleAfter(status: LiveStatus): number {
+  if (status.state !== 'live') return 60 * MINUTE;
+  return Math.max(10 * MINUTE, 2 * (status.sweepMs ?? 0));
+}

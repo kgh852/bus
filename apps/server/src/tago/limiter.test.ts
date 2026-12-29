@@ -8,7 +8,7 @@ describe('Limiter', () => {
   const settle = () => vi.advanceTimersByTimeAsync(0);
 
   it('runs at most three at a time', async () => {
-    const limiter = new Limiter();
+    const limiter = new Limiter(0);
     const waiting: (() => void)[] = [];
     let running = 0;
     let most = 0;
@@ -28,7 +28,7 @@ describe('Limiter', () => {
   });
 
   it('frees the place of a job that fails', async () => {
-    const limiter = new Limiter();
+    const limiter = new Limiter(0);
     for (let i = 0; i < 4; i++) {
       await expect(limiter.run(() => Promise.reject(new Error('no')))).rejects.toThrow('no');
     }
@@ -36,7 +36,7 @@ describe('Limiter', () => {
   });
 
   it('waits longer after each pause, up to a minute, and starts over after a success', async () => {
-    const limiter = new Limiter();
+    const limiter = new Limiter(0);
     const waited = async () => {
       const started = Date.now();
       const job = limiter.run(async () => Date.now() - started);
@@ -55,7 +55,7 @@ describe('Limiter', () => {
   });
 
   it('counts three throttled answers at once as one pause', async () => {
-    const limiter = new Limiter();
+    const limiter = new Limiter(0);
     limiter.pause();
     limiter.pause();
     limiter.pause();
@@ -63,5 +63,16 @@ describe('Limiter', () => {
     const job = limiter.run(async () => Date.now() - started);
     await vi.advanceTimersByTimeAsync(60_000);
     expect(await job).toBe(5_000);
+  });
+
+  it('starts jobs at least 200 ms apart', async () => {
+    const limiter = new Limiter();
+    const starts: number[] = [];
+    const jobs = Array.from({ length: 5 }, () =>
+      limiter.run(async () => void starts.push(Date.now())),
+    );
+    await vi.advanceTimersByTimeAsync(2_000);
+    await Promise.all(jobs);
+    expect(starts.slice(1).map((at, i) => at - (starts[i] ?? 0))).toEqual([200, 200, 200, 200]);
   });
 });

@@ -1,6 +1,8 @@
 import { Counter, Gauge, Histogram, Registry, collectDefaultMetrics } from '@prometheus-io/client';
 import type { NextFunction, Request, Response } from 'express';
 
+const EVENT_STREAM = 'text/event-stream';
+
 export class Metrics {
   readonly registry = new Registry();
 
@@ -64,9 +66,10 @@ export class Metrics {
 
   readonly observeHttp = (request: Request, response: Response, next: NextFunction): void => {
     const started = performance.now();
-    response.once('finish', () => {
+    response.once('close', () => {
       const labels = { route: routePattern(request), code: String(response.statusCode) };
       this.requests.inc(labels);
+      if (response.getHeader('content-type') === EVENT_STREAM) return;
       this.duration.observe(labels, (performance.now() - started) / 1000);
     });
     next();

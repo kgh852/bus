@@ -40,7 +40,7 @@ describe('TagoClient', () => {
       server.close();
     };
     metrics = new Metrics();
-    limiter = new Limiter();
+    limiter = new Limiter(0);
     client = new TagoClient(
       {
         key: KEY,
@@ -188,20 +188,29 @@ describe('TagoClient', () => {
     expect(requests).toHaveLength(2);
   });
 
-  it('pauses all calls when throttled and does not retry', async () => {
+  it('pauses all calls at the limit per second and keeps the daily budget', async () => {
+    handler = answer(fixture('empty'), 200, {
+      'x-ratelimit-remaining': '9476',
+      'x-ratelimit-limit': '10000',
+    });
+    await client.positions('r');
     const pause = vi.spyOn(limiter, 'pause').mockImplementation(() => {});
-    handler = answer('', 429, { 'x-ratelimit-remaining': '9000', 'x-ratelimit-limit': '10000' });
+    handler = answer(fixture('throttled'), 429, {
+      'x-ratelimit-remaining': '0',
+      'x-ratelimit-limit': '10',
+    });
     expect((await failure(client.positions('r'))).kind).toBe('throttled');
     expect(pause).toHaveBeenCalledTimes(1);
-    expect(requests).toHaveLength(1);
+    expect(requests).toHaveLength(2);
+    expect(client.budget('positions')).toEqual({ remaining: 9476, limit: 10_000 });
   });
 
-  it('tells an empty budget from throttling', async () => {
+  it('empties the budget at the limit per day', async () => {
     const pause = vi.spyOn(limiter, 'pause');
-    handler = answer('', 429, { 'x-ratelimit-remaining': '0', 'x-ratelimit-limit': '10000' });
+    handler = answer(fixture('throttled').replace('"23"', '"22"'), 429);
     expect((await failure(client.positions('r'))).kind).toBe('exhausted');
     expect(pause).not.toHaveBeenCalled();
-    expect(client.budget('positions')).toEqual({ remaining: 0, limit: 10_000 });
+    expect(client.budget('positions')?.remaining).toBe(0);
   });
 
   it.each([
@@ -209,6 +218,7 @@ describe('TagoClient', () => {
     ['an error inside a 200', fixture('missing-parameter'), 200, 'upstream'],
     ['a page instead of JSON', '<html>', 200, 'upstream'],
     ['a server error', 'oops', 500, 'upstream'],
+    ['an unexplained 429', '', 429, 'throttled'],
   ])('names %s', async (_, text, status, kind) => {
     handler = answer(text, status);
     expect((await failure(client.positions('r'))).kind).toBe(kind);

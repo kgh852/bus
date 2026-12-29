@@ -76,7 +76,7 @@ Measured on 2026-12-29 between about 10:20 and 11:10, from the owner's PC:
 | 169 routes, 2,766 stops | Small enough to keep in memory |
 | 145 routes had 630 buses; 5 more routes failed to answer | One picture of the city costs about 145 calls |
 | The limit is 10,000 calls a day for each operation checked, reported in `X-RateLimit-Remaining` | The header is the call counter; we keep none of our own |
-| 8 calls at a time gave HTTP 429; 3 at a time worked with 5 failures in 169, and took 54 s | At most 3 calls at a time |
+| More than 10 calls in a second give HTTP 429, whose headers show that limit and not the daily one | At most 3 calls at a time and 5 starts a second; the headers of a 429 are ignored |
 | Most coordinates changed on nearly every 5-second poll | 5 seconds is worth asking for |
 | Responses carry no measurement time | We show when we fetched it, not when the bus was there |
 | The stop number (`nodeord`) of a bus is often missing from the route's stop list, and can be hundreds of metres from its coordinates | It tells the direction only; the coordinates tell the position |
@@ -157,7 +157,7 @@ stream. Changing the selection opens a new stream.
 - Nobody watching: no position or arrival calls at all.
 - Someone watching: sweep the running routes, spread evenly over the sweep interval.
 - First viewer after a pause: sweep at once, routes with the most buses first. Buses appear as
-  answers arrive; the full picture takes about a minute.
+  answers arrive; the full picture takes about 35 seconds.
 - A route that answered with no buses is asked again only every 15 minutes.
 - Chosen routes go ahead of the sweep. Ten people on one route cost the same as one.
 - At most 5 chosen routes get the short interval; with more, they take turns.
@@ -219,7 +219,7 @@ The first version accepts that; road geometry from OpenStreetMap is the next ste
 | What happens | What the app does |
 |---|---|
 | TAGO times out or drops a connection | 5 s timeout, one retry, then wait for the next turn. The old position stays and ages |
-| HTTP 429 with calls left | Pause all calls, starting at 5 s and doubling to 60 s |
+| HTTP 429 for too many calls in a second | Pause all calls, starting at 5 s and doubling to 60 s |
 | Error inside an HTTP 200 body, or a field that does not parse | Counted and dropped. One bad bus does not drop its route |
 | Key rejected | Collection stops, an error is logged and counted, the page says live data is unavailable |
 | Postgres down after start | No effect until the next catalog refresh |

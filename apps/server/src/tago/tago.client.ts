@@ -6,6 +6,7 @@ import {
   arrivalRecord,
   positionRecord,
   readItems,
+  readReasonCode,
   routeRecord,
   routeStopRecord,
   type RouteSummary,
@@ -19,6 +20,8 @@ const PATHS = {
   positions: 'BusLcInfo/GetRouteAcctoBusLcList',
   arrivals: 'ArvlInfo/GetSttnAcctoArvlPrearngeInfoList',
 } as const;
+
+const DAILY_LIMIT = '22';
 
 export type Operation = keyof typeof PATHS;
 
@@ -134,7 +137,7 @@ export class TagoClient {
     const signal = AbortSignal.timeout(this.options.timeoutMs ?? 5_000);
     try {
       const response = await fetch(this.url(operation, parameters), { signal });
-      this.recordBudget(operation, response.headers);
+      if (response.ok) this.recordBudget(operation, response.headers);
       return { status: response.status, body: await response.text() };
     } catch {
       throw new TagoError(operation, signal.aborted ? 'timeout' : 'network');
@@ -157,21 +160,28 @@ export class TagoClient {
     const remaining = headers.get('x-ratelimit-remaining');
     const limit = headers.get('x-ratelimit-limit');
     if (!remaining || !limit || !/^\d+$/.test(remaining) || !/^[1-9]\d*$/.test(limit)) return;
-    this.budgets.set(operation, { remaining: Number(remaining), limit: Number(limit) });
-    this.metrics.tagoRemaining.set({ operation }, Number(remaining));
+    this.setBudget(operation, { remaining: Number(remaining), limit: Number(limit) });
   }
 
   private readAnswer(operation: Operation, answer: Answer): unknown[] {
-    if (answer.status === 429) throw this.throttled(operation);
+    if (answer.status === 429) throw this.throttled(operation, answer.body);
     if (answer.status === 401 || answer.status === 403) throw new TagoError(operation, 'key');
     const items = answer.status === 200 ? readItems(answer.body) : null;
     if (!items) throw new TagoError(operation, 'upstream');
     return items;
   }
 
-  private throttled(operation: Operation): TagoError {
-    if (this.budget(operation)?.remaining === 0) return new TagoError(operation, 'exhausted');
+  private throttled(operation: Operation, body: string): TagoError {
+    if (readReasonCode(body) === DAILY_LIMIT) {
+      this.setBudget(operation, { remaining: 0, limit: this.budget(operation)?.limit ?? 1 });
+      return new TagoError(operation, 'exhausted');
+    }
     this.limiter.pause();
     return new TagoError(operation, 'throttled');
+  }
+
+  private setBudget(operation: Operation, budget: Budget): void {
+    this.budgets.set(operation, budget);
+    this.metrics.tagoRemaining.set({ operation }, budget.remaining);
   }
 }
