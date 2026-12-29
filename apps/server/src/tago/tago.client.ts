@@ -12,8 +12,6 @@ import {
   type RouteSummary,
 } from './parse.js';
 
-export const TAGO_URL = 'https://apis.data.go.kr/1613000';
-
 const PATHS = {
   routes: 'BusRouteInfo/GetRouteNoList',
   routeStops: 'BusRouteInfo/GetRouteAcctoThrghSttnList',
@@ -44,7 +42,7 @@ export class TagoError extends Error {
 export interface TagoOptions {
   key: string;
   cityCode: string;
-  baseUrl?: string;
+  baseUrl: string;
   timeoutMs?: number;
 }
 
@@ -153,7 +151,7 @@ export class TagoClient {
       numOfRows: '500',
       ...parameters,
     });
-    return `${this.options.baseUrl ?? TAGO_URL}/${PATHS[operation]}?${query}`;
+    return `${this.options.baseUrl}/${PATHS[operation]}?${query}`;
   }
 
   private recordBudget(operation: Operation, headers: Headers): void {

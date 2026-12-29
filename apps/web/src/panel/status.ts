@@ -26,7 +26,7 @@ function note(view: LiveView): string {
   return '흐린 버스는 추정 위치예요';
 }
 
-function ago(ms: number): string {
+export function ago(ms: number): string {
   const seconds = Math.floor(ms / 1000);
   return seconds < 60 ? `${seconds}초 전` : `${Math.floor(seconds / 60)}분 전`;
 }

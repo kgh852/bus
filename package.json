@@ -12,7 +12,8 @@
   "scripts": {
     "build": "npm run build --workspaces --if-present",
     "test": "npm run build -w @bus/shared && npm run test --workspaces --if-present",
-    "lint": "eslint . && prettier --check .",
+    "lint": "eslint . && prettier --check . && tsc -p e2e",
+    "e2e": "playwright test -c e2e",
     "format": "prettier --write ."
   },
   "devDependencies": {

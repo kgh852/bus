@@ -32,7 +32,7 @@ export class AppModule {
           inject: [Metrics],
           useFactory: (metrics: Metrics) =>
             new TagoClient(
-              { key: config.tagoKey, cityCode: config.cityCode },
+              { key: config.tagoKey, cityCode: config.cityCode, baseUrl: config.tagoUrl },
               new Limiter(),
               metrics,
             ),
