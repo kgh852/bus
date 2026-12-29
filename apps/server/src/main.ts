@@ -4,6 +4,7 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module.js';
 import { CatalogService } from './catalog/catalog.service.js';
 import { CatalogStore } from './catalog/catalog.store.js';
+import { CollectorService } from './collector/collector.service.js';
 import { loadConfig } from './config/config.js';
 import { createLogger } from './ops/logger.js';
 import { Metrics } from './ops/metrics.js';
@@ -27,11 +28,14 @@ async function main(): Promise<void> {
   await app.listen(config.port);
   const catalog = app.get(CatalogService);
   catalog.start();
+  const collector = app.get(CollectorService);
+  collector.start();
   logger.log(`listening on ${config.port}, ops on ${config.opsPort}`);
 
   const stop = async (signal: string) => {
     logger.log(`stopping on ${signal}`);
     readiness.setDraining();
+    collector.stop();
     catalog.stop();
     await app.close();
     await app.get(CatalogStore).close();
