@@ -188,17 +188,28 @@ it to measure how wrong it is.
 2. Place the real position on the path segments around the reported `nodeord`, which separates
    the two directions. If the nearest of them is over 300 m away, the bus is off its route: draw it
    at its coordinates and do not move it.
-3. The server works out the speed and sends it with the position: the distance along the path
-   between two real positions at least 30 s apart, over the time between them, kept between 5 and
-   40 km/h. With only one position, assume 18 km/h.
-4. Move along the path at that speed, for at most twice the current sweep interval, then stand still.
+3. Move along the path at a constant 18 km/h. The estimate starts at the coordinates and drifts onto
+   the path over 300 m, so a bus does not jump sideways.
+4. Stop after twice the shortest sweep interval and stand still.
 5. A bus at the first or last stop does not move until a real position says it left.
 6. On a new real position, glide there over 2 seconds; jump if it is more than 500 m away.
 
-The figures in these steps are starting values, not measurements. They are tuned with
-`bus_estimate_error_meters`, the distance between the estimate and the next real position. Target:
-median under 300 m at the 3-minute interval. If it is missed, the result is written down and the
-method is changed, not the target.
+Checked on 2026-12-29 around 11:35 against 16 routes and 161 buses recorded every 30 seconds for 6
+minutes:
+
+| After | Not moving at all | 18 km/h | Speed measured over the last 60 s |
+|---|---|---|---|
+| 60 s | 228 m | 160 m | 130 m |
+| 120 s | 491 m | 205 m | 228 m |
+| 180 s | 752 m | **235 m** | 330 m |
+
+These are medians. At 180 s one bus in ten was more than about 800 m off. A measured speed is better only
+for the first minute, because it catches a red light or a clear road and carries it too far, so every
+bus gets the same speed. 95 % of positions were within 300 m of their route.
+
+This is one weekday morning. `bus_estimate_error_meters`, the distance between the estimate and the next
+real position, keeps measuring. Target: median under 300 m at the 3-minute interval. If it is missed,
+the result is written down and the method is changed, not the target.
 
 Stops are about 360 m apart (median on three routes), so straight lines between them cut corners.
 The first version accepts that; road geometry from OpenStreetMap is the next step if it looks wrong.
