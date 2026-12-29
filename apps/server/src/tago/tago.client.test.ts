@@ -27,6 +27,10 @@ describe('TagoClient', () => {
   let limiter: Limiter;
   let client: TagoClient;
   let close: () => void;
+  let baseUrl: string;
+
+  const createClient = (timeoutMs?: number) =>
+    new TagoClient({ key: KEY, cityCode: '38010', baseUrl, timeoutMs }, limiter, metrics);
 
   beforeEach(async () => {
     requests = [];
@@ -41,16 +45,8 @@ describe('TagoClient', () => {
     };
     metrics = new Metrics();
     limiter = new Limiter(0);
-    client = new TagoClient(
-      {
-        key: KEY,
-        cityCode: '38010',
-        baseUrl: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
-        timeoutMs: 100,
-      },
-      limiter,
-      metrics,
-    );
+    baseUrl = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+    client = createClient();
   });
 
   afterEach(() => close());
@@ -183,6 +179,7 @@ describe('TagoClient', () => {
   });
 
   it('gives up on silence', async () => {
+    client = createClient(100);
     handler = () => {};
     expect((await failure(client.positions('r'))).kind).toBe('timeout');
     expect(requests).toHaveLength(2);
@@ -242,8 +239,10 @@ describe('TagoClient', () => {
     const shown: string[] = [];
     const show = (error: TagoError) =>
       shown.push(error.message, error.stack ?? '', String(error.cause));
+    client = createClient(100);
     handler = () => {};
     show(await failure(client.positions('r')));
+    client = createClient();
     handler = (request) => request.socket.destroy();
     show(await failure(client.positions('r')));
     handler = answer(`bad ${KEY}`, 500);
