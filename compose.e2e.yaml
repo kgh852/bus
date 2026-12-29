@@ -1,0 +1,13 @@
+services:
+  app:
+    environment:
+      BUS_TAGO_KEY: e2e-secret-key
+      BUS_TAGO_URL: http://fake-tago:18099
+      BUS_SWEEP_INTERVAL: 15s
+    depends_on: [fake-tago]
+
+  fake-tago:
+    image: node:26-alpine
+    command: node /e2e/fake-tago.ts
+    volumes: ['./e2e:/e2e:ro']
+    ports: ['127.0.0.1:18099:18099']

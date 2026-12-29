@@ -2,6 +2,7 @@ export type LogLevel = 'debug' | 'info' | 'warn' | 'error';
 
 export interface Config {
   tagoKey: string;
+  tagoUrl: string;
   databaseUrl: string;
   port: number;
   opsPort: number;
@@ -32,6 +33,7 @@ export function loadConfig(env: Env): Config {
 
   const config: Config = {
     tagoKey: read('BUS_TAGO_KEY', '', parseRequired),
+    tagoUrl: read('BUS_TAGO_URL', 'https://apis.data.go.kr/1613000', parseTagoUrl),
     databaseUrl: read('BUS_DATABASE_URL', '', parseDatabaseUrl),
     port: read('BUS_PORT', '8080', parsePort),
     opsPort: read('BUS_OPS_PORT', '9090', parsePort),
@@ -53,6 +55,15 @@ export function loadConfig(env: Env): Config {
 
 function parseRequired(text: string): string {
   if (text === '') throw new Error('is required');
+  return text;
+}
+
+function parseTagoUrl(text: string): string {
+  const url = URL.canParse(text) ? new URL(text) : null;
+  const local = /^([a-z0-9-]+|127\.0\.0\.1)$/.test(url?.hostname ?? '');
+  if (url?.protocol !== 'https:' && !(url?.protocol === 'http:' && local)) {
+    throw new Error('must be an https:// URL, or http:// to a local name');
+  }
   return text;
 }
 

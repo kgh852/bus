@@ -12,6 +12,7 @@ describe('loadConfig', () => {
   it('has production defaults', () => {
     expect(loadConfig(required)).toEqual({
       tagoKey: 'key',
+      tagoUrl: 'https://apis.data.go.kr/1613000',
       databaseUrl: required.BUS_DATABASE_URL,
       port: 8080,
       opsPort: 9090,
@@ -29,6 +30,10 @@ describe('loadConfig', () => {
   });
 
   it.each([
+    ['BUS_TAGO_URL', 'apis.data.go.kr'],
+    ['BUS_TAGO_URL', 'http://apis.data.go.kr/1613000'],
+    ['BUS_TAGO_URL', 'http://10.0.0.1'],
+    ['BUS_TAGO_URL', 'http://[2001:db8::1]'],
     ['BUS_PORT', '0'],
     ['BUS_PORT', '65536'],
     ['BUS_PORT', 'abc'],
@@ -41,6 +46,12 @@ describe('loadConfig', () => {
     ['BUS_LOG_LEVEL', 'loud'],
   ])('rejects %s=%s', (name, value) => {
     expect(() => loadConfig({ ...required, [name]: value })).toThrow(name);
+  });
+
+  it('sends the key unencrypted only to this machine or a local name', () => {
+    for (const url of ['http://localhost:9', 'http://127.0.0.1:9', 'http://fake-tago:9']) {
+      expect(loadConfig({ ...required, BUS_TAGO_URL: url }).tagoUrl).toBe(url);
+    }
   });
 
   it('keeps secret values out of errors', () => {

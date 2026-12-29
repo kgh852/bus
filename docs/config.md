@@ -7,6 +7,7 @@ variable, never its value.
 | Variable | Required | Default | Notes |
 |---|---|---|---|
 | `BUS_TAGO_KEY` | yes, secret | | The general key from data.go.kr |
+| `BUS_TAGO_URL` | | `https://apis.data.go.kr/1613000` | Only tests change it. The key travels in the address, so `http://` works only for a name without dots or `127.0.0.1`. |
 | `BUS_DATABASE_URL` | yes, secret | | `postgres://user:password@host:5432/bus` |
 | `BUS_PORT` | | `8080` | Public pages and API |
 | `BUS_OPS_PORT` | | `9090` | `/healthz`, `/readyz` and `/metrics`. Never expose it publicly. |

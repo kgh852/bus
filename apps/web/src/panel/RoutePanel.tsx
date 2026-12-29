@@ -1,7 +1,9 @@
-import type { Route, Stop } from '@bus/shared';
+import type { Route, RoutePositions, Stop } from '@bus/shared';
 import type { CatalogIndex } from '../api/catalog.js';
 import type { LiveView } from '../api/live.js';
 import { Badge } from './Badge.js';
+import { ago } from './status.js';
+import { useNow } from './useNow.js';
 
 interface Props {
   route: Route;
@@ -12,13 +14,14 @@ interface Props {
 }
 
 export function RoutePanel({ route, index, view, onStop, onClose }: Props) {
+  const now = useNow() + view.clockOffset;
   return (
     <>
       <header>
         <Badge route={route} />
         <h1>
           {route.startName} ↔ {route.endName}
-          <small>{running(view.positions.get(route.id)?.buses.length)}</small>
+          <small>{running(view.positions.get(route.id), now)}</small>
         </h1>
         <button type="button" className="close" aria-label="노선 닫기" onClick={onClose}>
           ✕
@@ -45,7 +48,9 @@ export function RoutePanel({ route, index, view, onStop, onClose }: Props) {
   );
 }
 
-function running(buses: number | undefined): string {
-  if (buses === undefined) return '버스 위치를 불러오는 중';
-  return buses === 0 ? '지금 운행 중인 버스가 없어요' : `운행 중 ${buses}대`;
+function running(positions: RoutePositions | undefined, now: number): string {
+  if (!positions) return '버스 위치를 불러오는 중';
+  const { buses, fetchedAt } = positions;
+  if (buses.length === 0) return '지금 운행 중인 버스가 없어요';
+  return `운행 중 ${buses.length}대 · ${ago(Math.max(0, now - fetchedAt))} 위치`;
 }
