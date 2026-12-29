@@ -192,7 +192,8 @@ it to measure how wrong it is.
    the path over 300 m, so a bus does not jump sideways.
 4. Stop after twice the shortest sweep interval and stand still.
 5. A bus at the first or last stop does not move until a real position says it left.
-6. On a new real position, glide there over 2 seconds; jump if it is more than 500 m away.
+6. On a new real position, glide there in 2 to 5 seconds, as long as the last two are apart, so a chosen
+   route moves without stopping. Jump if it is more than 500 m away.
 
 Checked on 2026-12-29 around 11:35 against 16 routes and 161 buses recorded every 30 seconds for 6
 minutes:
@@ -226,6 +227,7 @@ The first version accepts that; road geometry from OpenStreetMap is the next ste
 | Postgres down at start | Not ready until it answers |
 | First start with an empty database | Loads the catalog from TAGO, about 170 calls, and is not ready until then |
 | Catalog refresh fails halfway | The previous catalog stays; it is replaced only as a whole |
+| Map background unavailable | Buses move over an empty background |
 | Restart or deploy | Streams close, browsers reconnect, positions fill again |
 
 ## Running it
@@ -284,5 +286,4 @@ Metrics: `bus_http_requests_total` and `bus_http_request_duration_seconds` with 
 
 ## Left to the builder
 
-Library versions, database access library, visual style, and the map tile provider, whose terms must
-allow a public site.
+Library versions, database access library and visual style. Map background: [ADR 0003](adr/0003-openfreemap.md).
