@@ -1,0 +1,42 @@
+import 'reflect-metadata';
+import { NestFactory } from '@nestjs/core';
+import type { NestExpressApplication } from '@nestjs/platform-express';
+import { AppModule } from './app.module.js';
+import { loadConfig } from './config/config.js';
+import { createLogger } from './ops/logger.js';
+import { Metrics } from './ops/metrics.js';
+import { createOpsServer } from './ops/ops.server.js';
+import { Readiness } from './ops/readiness.js';
+
+async function main(): Promise<void> {
+  const config = loadConfig(process.env);
+  const logger = createLogger(config.logLevel);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule.create(config), {
+    logger,
+    forceCloseConnections: true,
+  });
+  app.disable('x-powered-by');
+  const metrics = app.get(Metrics);
+  const readiness = app.get(Readiness);
+  app.use(metrics.observeHttp);
+
+  const ops = createOpsServer(metrics, readiness);
+  ops.listen(config.opsPort);
+  await app.listen(config.port);
+  readiness.setReady();
+  logger.log(`listening on ${config.port}, ops on ${config.opsPort}`);
+
+  const stop = async (signal: string) => {
+    logger.log(`stopping on ${signal}`);
+    readiness.setDraining();
+    await app.close();
+    process.exit(0);
+  };
+  process.once('SIGTERM', stop);
+  process.once('SIGINT', stop);
+}
+
+main().catch((error: Error) => {
+  console.error(error.message);
+  process.exit(1);
+});

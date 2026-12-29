@@ -1,0 +1,30 @@
+name: bus
+
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: bus
+      POSTGRES_PASSWORD: bus
+      POSTGRES_DB: bus
+    ports: ['127.0.0.1:15433:5432']
+    volumes: [postgres:/var/lib/postgresql]
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'bus']
+      interval: 2s
+      retries: 30
+
+  app:
+    build: .
+    env_file: .env
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    mem_limit: 512m
+    pids_limit: 100
+    ports: ['127.0.0.1:8080:8080', '127.0.0.1:19091:9090']
+    depends_on:
+      postgres: { condition: service_healthy }
+
+volumes:
+  postgres:
