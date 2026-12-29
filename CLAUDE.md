@@ -8,8 +8,8 @@ This file is the only project instruction. Ignore `../CLAUDE.md`; it belongs to 
 github.com/kgh852/chat is a reference, not a template. Take an idea from it only when this app
 needs it.
 
-Status: designed, not built. Design: [docs/design.md](docs/design.md). Decisions: docs/adr/.
-Plan: docs/superpowers/plans/.
+Status: built, not deployed. Design: [docs/design.md](docs/design.md). Running it:
+[docs/run.md](docs/run.md). Decisions: docs/adr/.
 
 This will face the public internet. Defaults are production values; anything relaxed for local
 use must be opt-in and impossible to enable by accident.
@@ -24,7 +24,14 @@ use must be opt-in and impossible to enable by accident.
 - apps/server: NestJS. One module per concern; `tago` is the only code that calls TAGO.
 - apps/web: React, Vite, MapLibre. Talks only to our server.
 - packages/shared: types and the position estimator, used by both. No I/O, no clock of its own.
+- e2e/: browser tests of the built image against a fake TAGO.
 - docs/: how it works and how to run it. docs/adr/ holds decisions.
+
+## Commands
+
+- `npm run build`, `npm test`, `npm run lint`, `npm run format`
+- `docker compose up --build`: the app on 8080 with the real key from `.env`
+- `npm run e2e`: browser tests, needs the fake TAGO from `compose.e2e.yaml`. See docs/run.md.
 
 ## Rules
 
