@@ -25,6 +25,25 @@ export class Metrics {
     registers: [this.registry],
   });
 
+  readonly viewers = new Gauge({
+    name: 'bus_viewers',
+    help: 'Open live streams',
+    registers: [this.registry],
+  });
+
+  readonly positionAge = new Gauge({
+    name: 'bus_position_age_seconds',
+    help: 'Age of the oldest real position on the map, 0 when nobody watches',
+    registers: [this.registry],
+  });
+
+  readonly estimateError = new Histogram({
+    name: 'bus_estimate_error_meters',
+    help: 'Distance between the estimate and the next real position after 30 s or more',
+    buckets: [50, 100, 200, 300, 500, 1000, 2000, 5000],
+    registers: [this.registry],
+  });
+
   private readonly requests = new Counter({
     name: 'bus_http_requests_total',
     help: 'HTTP requests answered',

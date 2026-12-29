@@ -41,3 +41,15 @@ export interface Arrival {
   stopsLeft: number;
   lowFloor: boolean;
 }
+
+export interface StopArrivals {
+  stopId: string;
+  fetchedAt: number;
+  arrivals: Arrival[];
+}
+
+export interface LiveStatus {
+  state: 'live' | 'exhausted' | 'unavailable';
+  sweepMs: number | null;
+  focusMs: number | null;
+}
