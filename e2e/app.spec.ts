@@ -28,7 +28,8 @@ test('shows every bus, without the key anywhere', async ({ page }) => {
   page.on('pageerror', (error) => problems.push(error.message));
   await page.goto('/');
   await expect(summary(page)).toContainText('버스 3대');
-  await expect(page.locator('.status')).toContainText('흐린 버스는 추정 위치예요');
+  await expect(page).toHaveTitle('실시간 창원 버스');
+  await expect(page.locator('.status span')).toBeHidden();
   const live = await page.evaluate(async () => {
     const reader = (await fetch('/api/live')).body?.getReader();
     const first = await reader?.read();

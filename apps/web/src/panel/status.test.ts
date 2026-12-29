@@ -21,7 +21,7 @@ describe('statusText', () => {
   it('says how many buses there are and how old the oldest position is', () => {
     expect(statusText(view, 2, ROUTES, NOW)).toEqual({
       summary: '버스 2대 · 실제 위치 최대 2분 전',
-      note: '흐린 버스는 추정 위치예요',
+      note: '',
     });
     const fresh = { ...view, positions: new Map([['r2', positions('r2', 0, NOW - 4_000)]]) };
     expect(statusText(fresh, 1, ROUTES, NOW).summary).toBe('버스 1대 · 실제 위치 최대 4초 전');
