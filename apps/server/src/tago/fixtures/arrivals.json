@@ -1,0 +1,72 @@
+{
+  "response": {
+    "header": {
+      "resultCode": "00",
+      "resultMsg": "NORMAL SERVICE."
+    },
+    "body": {
+      "items": {
+        "item": [
+          {
+            "nodeid": "CWB379000952",
+            "nodenm": "산호시장입구",
+            "routeid": "CWB379001000",
+            "routeno": "100",
+            "routetp": "일반버스",
+            "arrtime": "702",
+            "arrprevstationcnt": "9",
+            "vehicleno": "경남71자5025",
+            "vehicletp": "저상버스"
+          },
+          {
+            "nodeid": "CWB379000952",
+            "nodenm": "산호시장입구",
+            "routeid": "CWB379001060",
+            "routeno": "106",
+            "routetp": "일반버스",
+            "arrtime": "465",
+            "arrprevstationcnt": "9",
+            "vehicleno": "경남71자1150",
+            "vehicletp": "일반차량"
+          },
+          {
+            "nodeid": "CWB379000952",
+            "nodenm": "산호시장입구",
+            "routeid": "CWB379001000",
+            "routeno": "100",
+            "routetp": "일반버스",
+            "arrtime": "12",
+            "arrprevstationcnt": "1",
+            "vehicleno": "경남71자5047",
+            "vehicletp": "저상버스"
+          },
+          {
+            "nodeid": "CWB379000952",
+            "nodenm": "산호시장입구",
+            "routeid": "CWB379001060",
+            "routeno": "106",
+            "routetp": "일반버스",
+            "arrtime": "0",
+            "arrprevstationcnt": "0",
+            "vehicleno": "경남71자1382",
+            "vehicletp": "저상버스"
+          },
+          {
+            "nodeid": "CWB379000952",
+            "nodenm": "산호시장입구",
+            "routeid": "CWB379001600",
+            "routeno": "160",
+            "routetp": "일반버스",
+            "arrtime": "78",
+            "arrprevstationcnt": "2",
+            "vehicleno": "경남71자5235",
+            "vehicletp": "저상버스"
+          }
+        ]
+      },
+      "numOfRows": 500,
+      "pageNo": 1,
+      "totalCount": 5
+    }
+  }
+}
