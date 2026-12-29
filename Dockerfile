@@ -17,6 +17,7 @@ COPY --from=build /src/packages/shared/package.json packages/shared/
 COPY --from=build /src/packages/shared/dist packages/shared/dist
 COPY --from=build /src/apps/server/package.json apps/server/
 COPY --from=build /src/apps/server/dist apps/server/dist
+COPY --from=build /src/apps/server/migrations apps/server/migrations
 USER 65532:65532
 EXPOSE 8080 9090
 CMD ["node", "apps/server/dist/main.js"]
