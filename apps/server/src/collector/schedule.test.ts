@@ -22,6 +22,8 @@ describe('nextJob', () => {
       arrivalsMs: 30_000,
       blocked: false,
       sweptAt: null,
+      focusedAt: null,
+      arrivedAt: null,
     };
     for (let i = 0; i < 145; i++) state.routes.set(`run${i}`, { attemptedAt: null, buses: null });
     for (let i = 0; i < 24; i++) state.routes.set(`idle${i}`, { attemptedAt: null, buses: null });
@@ -88,6 +90,39 @@ describe('nextJob', () => {
     expect(refill.slice(0, 3).map(({ job }) => job.id)).toEqual(['run0', 'run1', 'run2']);
     expect(refill.length).toBeGreaterThanOrEqual(145);
     expect(count(refill, 'idle3')).toBe(0);
+  });
+
+  it('fills the map in the morning when nothing ran at the last look', () => {
+    run(MINUTE);
+    for (const route of state.routes.values()) route.buses = 0;
+    now += 8 * 60 * MINUTE;
+    expect(new Set(run(45_000).map(({ job }) => job.id)).size).toBe(169);
+  });
+
+  it('asks many due routes without buses within one sweep while someone watches', () => {
+    run(MINUTE);
+    for (const route of state.routes.values()) {
+      route.buses = 0;
+      route.attemptedAt = now - 16 * MINUTE;
+    }
+    expect(new Set(run(4 * MINUTE).map(({ job }) => job.id)).size).toBe(169);
+  });
+
+  it('does not let one visitor speed up calls by changing the choice', () => {
+    run(MINUTE);
+    const calls = (choose: (i: number) => void) => {
+      let made = 0;
+      for (let i = 0; i < 300; i++) {
+        choose(i);
+        made += run(200, 100).filter(({ job }) => !job.sweep).length;
+      }
+      return made;
+    };
+    expect(calls((i) => (state.focus = [`run${i % 145}`]))).toBeLessThanOrEqual(61);
+    state.focus = [];
+    expect(calls((i) => (state.stopIds = [`s${i}`]))).toBeLessThanOrEqual(41);
+    state.arrivalsMs = null;
+    expect(calls((i) => (state.stopIds = [`t${i}`]))).toBeLessThanOrEqual(1);
   });
 
   it('asks a chosen route every 5 seconds, before the sweep', () => {

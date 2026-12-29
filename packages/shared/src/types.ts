@@ -52,4 +52,5 @@ export interface LiveStatus {
   state: 'live' | 'exhausted' | 'unavailable';
   sweepMs: number | null;
   focusMs: number | null;
+  arrivals: boolean;
 }

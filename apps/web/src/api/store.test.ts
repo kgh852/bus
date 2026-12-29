@@ -5,6 +5,7 @@ import { BusStore } from './store.js';
 let version: string;
 let loads: number;
 let failing: boolean;
+let gone: string | null;
 let store: BusStore;
 
 beforeEach(() => {
@@ -13,10 +14,12 @@ beforeEach(() => {
   version = 'v1';
   loads = 0;
   failing = false;
+  gone = null;
   store = new BusStore(async () => {
     loads++;
     if (failing) throw new Error('offline');
-    return catalog(version);
+    const loaded = catalog(version);
+    return { ...loaded, routes: loaded.routes.filter((route) => route.id !== gone) };
   }, FakeEventSource);
 });
 afterEach(() => {
@@ -151,4 +154,17 @@ it('forgets the arrivals of the stop chosen before', async () => {
   expect(store.state.view.arrivals).toBeNull();
   await vi.advanceTimersByTimeAsync(200);
   expect(store.state.view.arrivals).toBeNull();
+});
+
+it('leaves a route that is gone from the catalog instead of asking for it forever', async () => {
+  store.start();
+  await settle();
+  choose('r1');
+  await vi.advanceTimersByTimeAsync(200);
+  version = 'v2';
+  gone = 'r1';
+  FakeEventSource.open[0]?.fail(2);
+  await vi.advanceTimersByTimeAsync(5_000);
+  expect(store.state.selection.routeId).toBeNull();
+  expect(FakeEventSource.open.map((source) => source.url)).toEqual(['/api/live']);
 });

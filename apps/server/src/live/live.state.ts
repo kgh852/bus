@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from 'node:util';
 import type { LiveStatus, RoutePositions, StopArrivals } from '@bus/shared';
 
 export type LiveChange =
@@ -9,7 +10,7 @@ export class LiveState {
   private readonly routes = new Map<string, RoutePositions>();
   private readonly stops = new Map<string, StopArrivals>();
   private readonly listeners = new Set<(change: LiveChange) => void>();
-  private current: LiveStatus = { state: 'live', sweepMs: null, focusMs: null };
+  private current: LiveStatus = { state: 'live', sweepMs: null, focusMs: null, arrivals: true };
 
   positions(): RoutePositions[] {
     return [...this.routes.values()];
@@ -43,8 +44,7 @@ export class LiveState {
   }
 
   setStatus(data: LiveStatus): void {
-    const { state, sweepMs, focusMs } = this.current;
-    if (data.state === state && data.sweepMs === sweepMs && data.focusMs === focusMs) return;
+    if (isDeepStrictEqual(data, this.current)) return;
     this.current = data;
     this.emit({ type: 'status', data });
   }

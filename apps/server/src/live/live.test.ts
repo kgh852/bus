@@ -43,7 +43,7 @@ interface Event {
 
 class Client {
   events: Event[] = [];
-  comments = 0;
+  beats = 0;
   ended = false;
   private readonly abort = new AbortController();
   constructor(
@@ -72,7 +72,7 @@ class Client {
     this.ended = true;
   }
   private take(block: string) {
-    if (block.startsWith(':')) return void this.comments++;
+    if (block.startsWith('event: beat\n')) return void this.beats++;
     const [type, data] = block.split('\n').map((line) => line.slice(line.indexOf(': ') + 2));
     this.events.push({ type: type ?? '', data: JSON.parse(data ?? '') });
   }
@@ -107,7 +107,7 @@ describe('GET /api/live', () => {
   beforeEach(async () => {
     catalogReady = true;
     live.removeRoutesExcept(() => false);
-    live.setStatus({ state: 'live', sweepMs: 180_000, focusMs: 5_000 });
+    live.setStatus({ state: 'live', sweepMs: 180_000, focusMs: 5_000, arrivals: true });
     await start();
   });
 
@@ -155,7 +155,7 @@ describe('GET /api/live', () => {
     const elsewhere = await open('?stop=s2');
     await vi.waitFor(() => expect(elsewhere.events).toHaveLength(1));
     live.setArrivals({ stopId: 's1', fetchedAt: 1, arrivals: [] });
-    live.setStatus({ state: 'exhausted', sweepMs: null, focusMs: null });
+    live.setStatus({ state: 'exhausted', sweepMs: null, focusMs: null, arrivals: true });
     await vi.waitFor(() => expect(elsewhere.events).toHaveLength(2));
     await vi.waitFor(() => expect(at.events).toHaveLength(3));
     expect(at.events[1]?.type).toBe('arrivals');
@@ -232,7 +232,7 @@ describe('GET /api/live', () => {
 
   it('sends heartbeats', async () => {
     const client = await open();
-    await vi.waitFor(() => expect(client.comments).toBeGreaterThan(1));
+    await vi.waitFor(() => expect(client.beats).toBeGreaterThan(1));
   });
 
   it('ends every stream on shutdown and takes no new ones', async () => {

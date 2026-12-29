@@ -24,6 +24,7 @@ export interface Source {
 export type SourceType = new (url: string) => Source;
 
 const CLOSED = 2;
+const SILENCE_MS = 50_000;
 const FIRST_RETRY_MS = 5_000;
 const LONGEST_RETRY_MS = 60_000;
 
@@ -43,11 +44,13 @@ export function openLive(
   initial: LiveView,
   onChange: (view: LiveView) => void,
   SourceClass: SourceType,
+  onRefused: () => void = () => {},
 ): () => void {
   let view = initial;
   let source: Source | undefined;
   let retryMs = FIRST_RETRY_MS;
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let silence: ReturnType<typeof setTimeout> | undefined;
   let closed = false;
 
   const change = (more: Partial<LiveView>) => {
@@ -56,11 +59,31 @@ export function openLive(
     onChange(view);
   };
 
+  const openLater = () => {
+    timer = setTimeout(open, retryMs);
+    retryMs = Math.min(retryMs * 2, LONGEST_RETRY_MS);
+  };
+
+  const heard = (from: Source) => {
+    clearTimeout(silence);
+    if (closed) return;
+    silence = setTimeout(() => {
+      from.close();
+      change({ connected: false });
+      openLater();
+    }, SILENCE_MS);
+  };
+
   const open = () => {
     const current = new SourceClass(liveUrl(selection));
     source = current;
     const listen = <T>(type: string, take: (data: T) => void) =>
-      current.addEventListener(type, (event) => take(JSON.parse(event.data) as T));
+      current.addEventListener(type, (event) => {
+        heard(current);
+        take(JSON.parse(event.data) as T);
+      });
+    heard(current);
+    listen('beat', () => {});
 
     listen<Snapshot>('snapshot', (data) => {
       retryMs = FIRST_RETRY_MS;
@@ -81,10 +104,11 @@ export function openLive(
 
     current.onerror = () => {
       if (closed) return;
+      clearTimeout(silence);
       change({ connected: false });
       if (current.readyState !== CLOSED) return;
-      timer = setTimeout(open, retryMs);
-      retryMs = Math.min(retryMs * 2, LONGEST_RETRY_MS);
+      openLater();
+      onRefused();
     };
   };
 
@@ -92,6 +116,7 @@ export function openLive(
   return () => {
     closed = true;
     clearTimeout(timer);
+    clearTimeout(silence);
     source?.close();
   };
 }

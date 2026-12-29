@@ -53,7 +53,7 @@ describe('BusMotion', () => {
     'leaves buses where they were seen when %s',
     (state) => {
       put('r1', 1000, NOW);
-      view = { ...view, status: { state, sweepMs: null, focusMs: null } };
+      view = { ...view, status: { state, sweepMs: null, focusMs: null, arrivals: true } };
       expect(metresFrom(1000, NOW + 300_000)).toBeLessThan(1);
       expect(at(NOW + 300_000)[0]?.properties.kind).toBe('estimated');
     },

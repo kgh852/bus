@@ -16,6 +16,8 @@ export interface ScheduleState {
   arrivalsMs: number | null;
   blocked: boolean;
   sweptAt: number | null;
+  focusedAt: number | null;
+  arrivedAt: number | null;
 }
 
 export interface Job {
@@ -44,7 +46,9 @@ export function nextJob(state: ScheduleState, now: number): Job | null {
 export function started(state: ScheduleState, job: Job, now: number): void {
   state.inFlight.add(job.id);
   if (job.sweep) state.sweptAt = now;
+  if (job.kind === 'positions' && !job.sweep) state.focusedAt = now;
   if (job.kind === 'arrivals') {
+    state.arrivedAt = now;
     state.stops.set(job.id, now);
     return;
   }
@@ -53,6 +57,7 @@ export function started(state: ScheduleState, job: Job, now: number): void {
 }
 
 function focused(state: ScheduleState, focusMs: number, now: number): Job | null {
+  if (now - (state.focusedAt ?? NEVER) < focusMs / FAST_ROUTES) return null;
   const shared = focusMs * Math.max(1, state.focus.length / FAST_ROUTES);
   const due = state.focus.filter((id) => {
     const route = state.routes.get(id);
@@ -69,6 +74,8 @@ function arrivals(state: ScheduleState, now: number): Job | null {
     state.arrivalsMs === null
       ? PROBE_MS
       : state.arrivalsMs * Math.max(1, state.stopIds.length / FAST_STOPS);
+  const gap = state.arrivalsMs === null ? PROBE_MS : state.arrivalsMs / FAST_STOPS;
+  if (now - (state.arrivedAt ?? NEVER) < gap) return null;
   const due = state.stopIds.filter(
     (id) => !state.inFlight.has(id) && now - (state.stops.get(id) ?? NEVER) >= interval,
   );
@@ -77,7 +84,7 @@ function arrivals(state: ScheduleState, now: number): Job | null {
 }
 
 function sweep(state: ScheduleState, { sweepMs }: PositionIntervals, now: number): Job | null {
-  let running = 0;
+  let wanted = 0;
   let stalest: string | null = null;
   let stalestAt = Number.POSITIVE_INFINITY;
   let urgent: string | null = null;
@@ -86,9 +93,11 @@ function sweep(state: ScheduleState, { sweepMs }: PositionIntervals, now: number
   for (const [id, route] of state.routes) {
     const attemptedAt = route.attemptedAt ?? NEVER;
     const empty = route.buses === 0;
-    if (!empty) running++;
-    if (state.inFlight.has(id) || (empty && now - attemptedAt < EMPTY_ROUTE_MS)) continue;
-    if (!empty && now - attemptedAt > 2 * sweepMs && (route.buses ?? 0) > urgentBuses) {
+    if (empty && now - attemptedAt < EMPTY_ROUTE_MS) continue;
+    wanted++;
+    if (state.inFlight.has(id)) continue;
+    const late = 2 * Math.max(sweepMs, empty ? EMPTY_ROUTE_MS : 0);
+    if (now - attemptedAt > late && (route.buses ?? 0) > urgentBuses) {
       urgent = id;
       urgentBuses = route.buses ?? 0;
     }
@@ -99,7 +108,7 @@ function sweep(state: ScheduleState, { sweepMs }: PositionIntervals, now: number
   }
 
   if (urgent !== null) return { kind: 'positions', id: urgent, sweep: true };
-  const gap = sweepMs / Math.max(1, running);
+  const gap = sweepMs / Math.max(1, wanted);
   if (stalest === null || now - (state.sweptAt ?? NEVER) < gap) return null;
   return { kind: 'positions', id: stalest, sweep: true };
 }

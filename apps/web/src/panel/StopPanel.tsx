@@ -4,6 +4,7 @@ import type { LiveView } from '../api/live.js';
 import { type ArrivalRow, arrivalRows } from './arrivals.js';
 import { Badge } from './Badge.js';
 import { stopDetail } from './lists.js';
+import { arrivalsNote } from './status.js';
 import { useNow } from './useNow.js';
 
 const OLD_MS = 90_000;
@@ -35,9 +36,7 @@ export function StopPanel({ stop, route, index, view, onArrival, onClose }: Prop
       </header>
       {age > OLD_MS && <p className="old">{Math.floor(age / 60_000)}분 전에 받은 정보예요</p>}
       {rows.length === 0 && (
-        <p className="empty">
-          {arrivals ? '도착 예정인 버스가 없어요' : '도착 정보를 불러오는 중'}
-        </p>
+        <p className="empty">{arrivalsNote(arrivals, view.status?.arrivals ?? true, now)}</p>
       )}
       <ul>
         {rows.map((row) => (

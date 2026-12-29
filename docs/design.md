@@ -149,8 +149,9 @@ files), `apps/web` (React, Vite, MapLibre GL), `packages/shared` (types and the 
 | `GET /api/live?route=<id>&stop=<id>` | Event stream. Both parameters are optional; at most one of each. Unknown IDs get 404 and never reach TAGO |
 
 Events: `snapshot` once on connect, then `positions` per route, `arrivals` for the chosen stop, and
-`status` with the current intervals. A heartbeat every 20 seconds keeps proxies from closing the
-stream. Changing the selection opens a new stream.
+`status` with the current intervals. A `beat` every 20 seconds keeps proxies from closing the
+stream; a page that hears nothing for 50 seconds opens a new one. A refused stream makes the page load the
+catalog again, because its route or stop may be gone. Changing the selection opens a new stream.
 
 ### Deciding what to fetch
 
@@ -158,9 +159,12 @@ stream. Changing the selection opens a new stream.
 - Someone watching: sweep the running routes, spread evenly over the sweep interval.
 - First viewer after a pause: sweep at once, routes with the most buses first. Buses appear as
   answers arrive; the full picture takes about 35 seconds.
-- A route that answered with no buses is asked again only every 15 minutes.
+- A route that answered with no buses is asked again only every 15 minutes. After a pause of 30 minutes or
+  more it is swept at once like the others, so the first visitor of the morning sees a full map.
 - Chosen routes go ahead of the sweep. Ten people on one route cost the same as one.
 - At most 5 chosen routes get the short interval; with more, they take turns.
+- Calls for chosen routes start at least 1 second apart, for chosen stops 1.5 seconds, longer when calls run
+  low. So a visitor who keeps changing the choice costs no more than five fixed routes or twenty stops.
 
 Intervals follow the calls left today. Shares are of the limit in the response header, so a higher
 limit needs no code change.
@@ -186,7 +190,8 @@ it to measure how wrong it is.
 
 1. The path of a route is the line through its stops in order.
 2. Place the real position on the path segments around the reported `nodeord`, which separates
-   the two directions. If the nearest of them is over 300 m away, the bus is off its route: draw it
+   the two directions. Each segment away from it counts as 15 m farther, so a few metres of GPS error near the
+   turn do not turn the bus around. If the nearest of them is over 300 m away, the bus is off its route: draw it
    at its coordinates and do not move it.
 3. Move along the path at a constant 18 km/h. The estimate starts at the coordinates and drifts onto
    the path over 300 m, so a bus does not jump sideways.
@@ -222,6 +227,8 @@ The first version accepts that; road geometry from OpenStreetMap is the next ste
 | TAGO times out or drops a connection | 5 s timeout, one retry, then wait for the next turn. The old position stays and ages |
 | HTTP 429 for too many calls in a second | Pause all calls, starting at 5 s and doubling to 60 s |
 | Error inside an HTTP 200 body, or a field that does not parse | Counted and dropped. One bad bus does not drop its route |
+| No answer for 30 seconds | Collection goes on, the page says live data is unavailable and buses stand still |
+| Arrivals fail or are used up | The map is not affected, a stop says its arrivals cannot be loaded |
 | Key rejected | Collection stops, an error is logged and counted, the page says live data is unavailable |
 | Postgres down after start | No effect until the next catalog refresh |
 | Postgres down at start | Not ready until it answers |

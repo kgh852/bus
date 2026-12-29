@@ -42,6 +42,20 @@ test('shows every bus, without the key anywhere', async ({ page }) => {
   expect(problems).toEqual([]);
 });
 
+test('shows buses while the background hangs', async ({ page }) => {
+  await page.route('https://tiles.openfreemap.org/**', async (route) => {
+    if (!route.request().url().includes('/styles/')) return;
+    const tiles = ['https://tiles.openfreemap.org/{z}/{x}/{y}.pbf'];
+    const layer = { id: 'roads', type: 'line', source: 'map', 'source-layer': 'roads' };
+    await route.fulfill({
+      headers: { 'access-control-allow-origin': '*' },
+      json: { version: 8, sources: { map: { type: 'vector', tiles } }, layers: [layer] },
+    });
+  });
+  await page.goto('/');
+  await expect(summary(page)).toContainText('버스 3대');
+});
+
 test('keeps a chosen route real, every 5 seconds', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('searchbox').fill('100');

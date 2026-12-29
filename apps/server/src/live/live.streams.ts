@@ -33,7 +33,7 @@ export class LiveStreams {
     options: StreamOptions,
   ) {
     this.unsubscribe = live.on((change) => this.publish(change));
-    this.heartbeat = setInterval(() => this.sendAll(':\n\n'), options.heartbeatMs);
+    this.heartbeat = setInterval(() => this.sendAll(event('beat', 0)), options.heartbeatMs);
     this.heartbeat.unref();
   }
 
