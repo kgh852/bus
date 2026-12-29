@@ -61,7 +61,7 @@ function note(view: LiveView, buses: number | null): string {
       : '오늘 조회 한도를 다 썼어요';
   }
   if (view.status?.state === 'unavailable') return '실시간 정보를 불러올 수 없어요';
-  return '흐린 버스는 추정 위치예요';
+  return '';
 }
 
 function ago(ms: number): string {
