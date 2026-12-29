@@ -1,0 +1,1397 @@
+{
+  "response": {
+    "header": {
+      "resultCode": "00",
+      "resultMsg": "NORMAL SERVICE."
+    },
+    "body": {
+      "items": {
+        "item": [
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001441",
+            "nodenm": "월영1차아파트",
+            "nodeno": "314702",
+            "gpslong": "128.5591801",
+            "gpslati": "35.17430863",
+            "nodeord": "1",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001437",
+            "nodenm": "해운초등학교",
+            "nodeno": "314704",
+            "gpslong": "128.558648",
+            "gpslati": "35.17576607",
+            "nodeord": "3",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001419",
+            "nodenm": "경남대,서중학교",
+            "nodeno": "300636",
+            "gpslong": "128.5584661",
+            "gpslati": "35.17916686",
+            "nodeord": "7",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001394",
+            "nodenm": "문화동",
+            "nodeno": "300106",
+            "gpslong": "128.5602673",
+            "gpslati": "35.18424623",
+            "nodeord": "11",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001382",
+            "nodenm": "연세병원",
+            "nodeno": "300108",
+            "gpslong": "128.561421",
+            "gpslati": "35.1864975",
+            "nodeord": "14",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001344",
+            "nodenm": "반월민원센터",
+            "nodeno": "300109",
+            "gpslong": "128.5630911",
+            "gpslati": "35.19041961",
+            "nodeord": "19",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001331",
+            "nodenm": "중부경찰서",
+            "nodeno": "300114",
+            "gpslong": "128.5650385",
+            "gpslati": "35.19256096",
+            "nodeord": "20",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001312",
+            "nodenm": "경동메르빌APT",
+            "nodeno": "300116",
+            "gpslong": "128.5667974",
+            "gpslati": "35.1947319",
+            "nodeord": "22",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001281",
+            "nodenm": "마산합포구청.의료원",
+            "nodeno": "300120",
+            "gpslong": "128.5673091",
+            "gpslati": "35.19804715",
+            "nodeord": "26",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001254",
+            "nodenm": "경남데파트",
+            "nodeno": "300122",
+            "gpslong": "128.5675358",
+            "gpslati": "35.20101762",
+            "nodeord": "28",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001228",
+            "nodenm": "KT마산점",
+            "nodeno": "300126",
+            "gpslong": "128.5703212",
+            "gpslati": "35.20283824",
+            "nodeord": "35",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001221",
+            "nodenm": "어시장",
+            "nodeno": "321906",
+            "gpslong": "128.5755502",
+            "gpslati": "35.20334897",
+            "nodeord": "41",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001175",
+            "nodenm": "오동동문화광장",
+            "nodeno": "307404",
+            "gpslong": "128.57668937",
+            "gpslati": "35.20617693",
+            "nodeord": "46",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001134",
+            "nodenm": "삼성생명",
+            "nodeno": "307402",
+            "gpslong": "128.5763874",
+            "gpslati": "35.20850425",
+            "nodeord": "47",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001066",
+            "nodenm": "육호광장",
+            "nodeno": "300134",
+            "gpslong": "128.5761462",
+            "gpslati": "35.21260843",
+            "nodeord": "52",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000997",
+            "nodenm": "여성회관",
+            "nodeno": "312802",
+            "gpslong": "128.5795445",
+            "gpslati": "35.21730598",
+            "nodeord": "55",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000960",
+            "nodenm": "산호시장입구",
+            "nodeno": "312804",
+            "gpslong": "128.58145838",
+            "gpslati": "35.21923446",
+            "nodeord": "57",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000924",
+            "nodenm": "창원NC파크.마산회원구청",
+            "nodeno": "312806",
+            "gpslong": "128.5834955",
+            "gpslati": "35.22115559",
+            "nodeord": "59",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379002402",
+            "nodenm": "문화방송",
+            "nodeno": "408611",
+            "gpslong": "128.5805716",
+            "gpslati": "35.22483067",
+            "nodeord": "62",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001996",
+            "nodenm": "3.15아트센터",
+            "nodeno": "408607",
+            "gpslong": "128.57846454",
+            "gpslati": "35.22597873",
+            "nodeord": "64",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000809",
+            "nodenm": "경남은행본점",
+            "nodeno": "400109",
+            "gpslong": "128.5767179",
+            "gpslati": "35.23061781",
+            "nodeord": "70",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001995",
+            "nodenm": "마산역.365병원",
+            "nodeno": "400111",
+            "gpslong": "128.5790683",
+            "gpslati": "35.23363686",
+            "nodeord": "72",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000690",
+            "nodenm": "마산시외버스터미널",
+            "nodeno": "630021",
+            "gpslong": "128.5823601",
+            "gpslati": "35.23786109",
+            "nodeord": "75",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000642",
+            "nodenm": "합성동",
+            "nodeno": "400120",
+            "gpslong": "128.5850253",
+            "gpslati": "35.24130668",
+            "nodeord": "80",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000601",
+            "nodenm": "덕재.롯데캐슬",
+            "nodeno": "400122",
+            "gpslong": "128.5872821",
+            "gpslati": "35.2441913",
+            "nodeord": "84",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000574",
+            "nodenm": "복음요양병원",
+            "nodeno": "400124",
+            "gpslong": "128.5894545",
+            "gpslati": "35.24553815",
+            "nodeord": "87",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000558",
+            "nodenm": "구암동",
+            "nodeno": "400126",
+            "gpslong": "128.5918093",
+            "gpslati": "35.24680313",
+            "nodeord": "90",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000489",
+            "nodenm": "KT동마산지점",
+            "nodeno": "400128",
+            "gpslong": "128.5978164",
+            "gpslati": "35.25005349",
+            "nodeord": "94",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000477",
+            "nodenm": "한국전력",
+            "nodeno": "400130",
+            "gpslong": "128.5993142",
+            "gpslati": "35.25086644",
+            "nodeord": "96",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000422",
+            "nodenm": "창원역",
+            "nodeno": "115302",
+            "gpslong": "128.60707491",
+            "gpslati": "35.25641744",
+            "nodeord": "102",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000382",
+            "nodenm": "서상삼거리",
+            "nodeno": "115306",
+            "gpslong": "128.610353",
+            "gpslati": "35.26009881",
+            "nodeord": "105",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000365",
+            "nodenm": "의창사거리",
+            "nodeno": "115308",
+            "gpslong": "128.6169419",
+            "gpslati": "35.26160771",
+            "nodeord": "111",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000367",
+            "nodenm": "윤병원",
+            "nodeno": "115310",
+            "gpslong": "128.6209841",
+            "gpslati": "35.26139312",
+            "nodeord": "114",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000369",
+            "nodenm": "의창동환승센터",
+            "nodeno": "115312",
+            "gpslong": "128.6244038",
+            "gpslati": "35.2612419",
+            "nodeord": "116",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000370",
+            "nodenm": "소답동",
+            "nodeno": "115314",
+            "gpslong": "128.6285109",
+            "gpslati": "35.2611449",
+            "nodeord": "119",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379006067",
+            "nodenm": "의창스포츠센터",
+            "nodeno": "114230",
+            "gpslong": "128.6331077",
+            "gpslati": "35.25853366",
+            "nodeord": "122",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379006069",
+            "nodenm": "의창구청",
+            "nodeno": "114232",
+            "gpslong": "128.63550316",
+            "gpslati": "35.25567372",
+            "nodeord": "124",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379006071",
+            "nodenm": "서부경찰서(원흥사)",
+            "nodeno": "114234",
+            "gpslong": "128.63824042",
+            "gpslati": "35.25247114",
+            "nodeord": "127",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379006073",
+            "nodenm": "명서초등학교",
+            "nodeno": "114236",
+            "gpslong": "128.640131",
+            "gpslati": "35.25019698",
+            "nodeord": "130",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379006075",
+            "nodenm": "명서시장",
+            "nodeno": "114238",
+            "gpslong": "128.6421978",
+            "gpslati": "35.24767706",
+            "nodeord": "133",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379006077",
+            "nodenm": "명곡다리(명곡교회)",
+            "nodeno": "114240",
+            "gpslong": "128.64373987",
+            "gpslati": "35.24610827",
+            "nodeord": "135",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000584",
+            "nodenm": "봉곡동상가입구",
+            "nodeno": "117602",
+            "gpslong": "128.6489546",
+            "gpslati": "35.24424875",
+            "nodeord": "141",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000531",
+            "nodenm": "상북초교후문",
+            "nodeno": "117606",
+            "gpslong": "128.651375",
+            "gpslati": "35.24708585",
+            "nodeord": "144",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000527",
+            "nodenm": "코오롱APT 앞",
+            "nodeno": "117608",
+            "gpslong": "128.6560101",
+            "gpslati": "35.24707997",
+            "nodeord": "146",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000575",
+            "nodenm": "지귀상가",
+            "nodeno": "119112",
+            "gpslong": "128.6596975",
+            "gpslati": "35.24454785",
+            "nodeord": "149",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000560",
+            "nodenm": "까치아파트입구",
+            "nodeno": "119114",
+            "gpslong": "128.6642455",
+            "gpslati": "35.24571563",
+            "nodeord": "152",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000562",
+            "nodenm": "대동그린코아",
+            "nodeno": "119116",
+            "gpslong": "128.6711111",
+            "gpslati": "35.24547473",
+            "nodeord": "155",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000557",
+            "nodenm": "봉림초등학교",
+            "nodeno": "107502",
+            "gpslong": "128.67492358",
+            "gpslati": "35.24573693",
+            "nodeord": "157",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000524",
+            "nodenm": "장애인복지회관",
+            "nodeno": "107504",
+            "gpslong": "128.6783515",
+            "gpslati": "35.24693447",
+            "nodeord": "159",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000545",
+            "nodenm": "경남대표도서관",
+            "nodeno": "107506",
+            "gpslong": "128.6804102",
+            "gpslati": "35.24607943",
+            "nodeord": "161",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000567",
+            "nodenm": "창원국제사격장입구",
+            "nodeno": "107508",
+            "gpslong": "128.68317159",
+            "gpslati": "35.24496459",
+            "nodeord": "163",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000598",
+            "nodenm": "동창원농협사림지점",
+            "nodeno": "107510",
+            "gpslong": "128.6854412",
+            "gpslati": "35.24302692",
+            "nodeord": "166",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000621",
+            "nodenm": "우영프라자",
+            "nodeno": "120502",
+            "gpslong": "128.6878827",
+            "gpslati": "35.24148128",
+            "nodeord": "168",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000612",
+            "nodenm": "국립창원대입구",
+            "nodeno": "120504",
+            "gpslong": "128.69022318",
+            "gpslati": "35.2421311",
+            "nodeord": "169",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000656",
+            "nodenm": "도립미술관",
+            "nodeno": "113307",
+            "gpslong": "128.6892302",
+            "gpslati": "35.23833674",
+            "nodeord": "175",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000679",
+            "nodenm": "한국농어촌공사경남지역본부",
+            "nodeno": "113305",
+            "gpslong": "128.6879168",
+            "gpslati": "35.23674134",
+            "nodeord": "177",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000722",
+            "nodenm": "롯데아파트",
+            "nodeno": "113303",
+            "gpslong": "128.6857184",
+            "gpslati": "35.23413194",
+            "nodeord": "179",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000802",
+            "nodenm": "성산아트홀",
+            "nodeno": "113301",
+            "gpslong": "128.6815668",
+            "gpslati": "35.22925557",
+            "nodeord": "183",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379006095",
+            "nodenm": "상남시장(은아아파트)",
+            "nodeno": "114258",
+            "gpslong": "128.6856159",
+            "gpslati": "35.22439633",
+            "nodeord": "190",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379006097",
+            "nodenm": "시민생활체육관",
+            "nodeno": "114260",
+            "gpslong": "128.68865575",
+            "gpslati": "35.2226912",
+            "nodeord": "193",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379006099",
+            "nodenm": "대동백화점",
+            "nodeno": "114262",
+            "gpslong": "128.69144104",
+            "gpslati": "35.22050065",
+            "nodeord": "195",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379006101",
+            "nodenm": "토월성원아파트",
+            "nodeno": "114264",
+            "gpslong": "128.69397784",
+            "gpslati": "35.21719375",
+            "nodeord": "197",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379006103",
+            "nodenm": "상남도서관",
+            "nodeno": "114266",
+            "gpslong": "128.69615494",
+            "gpslati": "35.21402477",
+            "nodeord": "200",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001082",
+            "nodenm": "더샵센트럴파크2단지",
+            "nodeno": "200402",
+            "gpslong": "128.6990684",
+            "gpslati": "35.2100425",
+            "nodeord": "205",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001098",
+            "nodenm": "더샵센트럴파크1단지",
+            "nodeno": "200404",
+            "gpslong": "128.7004024",
+            "gpslati": "35.20897431",
+            "nodeord": "207",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001141",
+            "nodenm": "남산초등학교",
+            "nodeno": "200406",
+            "gpslong": "128.7028262",
+            "gpslati": "35.20602543",
+            "nodeord": "210",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001189",
+            "nodenm": "대방동종점",
+            "nodeno": "200408",
+            "gpslong": "128.70444536",
+            "gpslati": "35.20349474",
+            "nodeord": "214",
+            "updowncd": "0"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379005462",
+            "nodenm": "대방동종점",
+            "nodeno": "200409",
+            "gpslong": "128.70439793",
+            "gpslati": "35.20372071",
+            "nodeord": "216",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001153",
+            "nodenm": "남산초등학교",
+            "nodeno": "200405",
+            "gpslong": "128.7033702",
+            "gpslati": "35.20549043",
+            "nodeord": "218",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001101",
+            "nodenm": "피오르빌아파트",
+            "nodeno": "200403",
+            "gpslong": "128.7008648",
+            "gpslati": "35.20879739",
+            "nodeord": "223",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001076",
+            "nodenm": "남양초등학교",
+            "nodeno": "200401",
+            "gpslong": "128.6991202",
+            "gpslati": "35.21023343",
+            "nodeord": "225",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379006104",
+            "nodenm": "상남도서관(한림.우성아파트)",
+            "nodeno": "114267",
+            "gpslong": "128.6966863",
+            "gpslati": "35.21343604",
+            "nodeord": "229",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379006102",
+            "nodenm": "삼익아파트",
+            "nodeno": "114265",
+            "gpslong": "128.69447498",
+            "gpslati": "35.21667535",
+            "nodeord": "232",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379006100",
+            "nodenm": "대동백화점",
+            "nodeno": "114263",
+            "gpslong": "128.69218783",
+            "gpslati": "35.21997201",
+            "nodeord": "234",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379006098",
+            "nodenm": "시민생활체육관",
+            "nodeno": "114261",
+            "gpslong": "128.68952369",
+            "gpslati": "35.22230959",
+            "nodeord": "236",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379006096",
+            "nodenm": "상남시장(은아아파트)",
+            "nodeno": "114259",
+            "gpslong": "128.68468232",
+            "gpslati": "35.22505821",
+            "nodeord": "240",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000835",
+            "nodenm": "시청정문",
+            "nodeno": "117301",
+            "gpslong": "128.682374",
+            "gpslati": "35.2275036",
+            "nodeord": "244",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000792",
+            "nodenm": "성산아트홀",
+            "nodeno": "113302",
+            "gpslong": "128.6820879",
+            "gpslati": "35.22958194",
+            "nodeord": "248",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000738",
+            "nodenm": "롯데아파트",
+            "nodeno": "113304",
+            "gpslong": "128.6853267",
+            "gpslati": "35.23337912",
+            "nodeord": "252",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000682",
+            "nodenm": "한국농어촌공사경남지역본부",
+            "nodeno": "113306",
+            "gpslong": "128.6880188",
+            "gpslati": "35.23653639",
+            "nodeord": "254",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000655",
+            "nodenm": "도립미술관",
+            "nodeno": "113308",
+            "gpslong": "128.6899685",
+            "gpslati": "35.23885483",
+            "nodeord": "256",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000591",
+            "nodenm": "국립창원대학교정문",
+            "nodeno": "120505",
+            "gpslong": "128.69139391",
+            "gpslati": "35.24322774",
+            "nodeord": "263",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000610",
+            "nodenm": "국립창원대입구",
+            "nodeno": "120503",
+            "gpslong": "128.69005162",
+            "gpslati": "35.24220108",
+            "nodeord": "265",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379002287",
+            "nodenm": "우영프라자",
+            "nodeno": "120501",
+            "gpslong": "128.6878946",
+            "gpslati": "35.24168206",
+            "nodeord": "266",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000600",
+            "nodenm": "동창원농협사림지점",
+            "nodeno": "107509",
+            "gpslong": "128.68548095",
+            "gpslati": "35.24322238",
+            "nodeord": "268",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000565",
+            "nodenm": "창원국제사격장입구",
+            "nodeno": "107507",
+            "gpslong": "128.68307364",
+            "gpslati": "35.24514169",
+            "nodeord": "271",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000537",
+            "nodenm": "경남대표도서관입구",
+            "nodeno": "107505",
+            "gpslong": "128.6799422",
+            "gpslati": "35.24646417",
+            "nodeord": "273",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000516",
+            "nodenm": "장애인복지회관",
+            "nodeno": "107503",
+            "gpslong": "128.6779716",
+            "gpslati": "35.24728131",
+            "nodeord": "275",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000555",
+            "nodenm": "봉림초등학교",
+            "nodeno": "107501",
+            "gpslong": "128.67483436",
+            "gpslati": "35.24580576",
+            "nodeord": "277",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000568",
+            "nodenm": "장애인복지회관입구",
+            "nodeno": "119117",
+            "gpslong": "128.6735972",
+            "gpslati": "35.24496023",
+            "nodeord": "279",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000554",
+            "nodenm": "봉곡상가입구",
+            "nodeno": "119115",
+            "gpslong": "128.67087",
+            "gpslati": "35.24584842",
+            "nodeord": "280",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000548",
+            "nodenm": "까치아파트입구",
+            "nodeno": "119113",
+            "gpslong": "128.6645089",
+            "gpslati": "35.24606506",
+            "nodeord": "283",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000573",
+            "nodenm": "지귀상가",
+            "nodeno": "119111",
+            "gpslong": "128.6594371",
+            "gpslati": "35.24477751",
+            "nodeord": "286",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000526",
+            "nodenm": "코오롱APT 앞",
+            "nodeno": "117607",
+            "gpslong": "128.6552719",
+            "gpslati": "35.24713908",
+            "nodeord": "289",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000543",
+            "nodenm": "상북초교정문",
+            "nodeno": "117603",
+            "gpslong": "128.65075051",
+            "gpslati": "35.24659862",
+            "nodeord": "292",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000576",
+            "nodenm": "봉곡동상가입구",
+            "nodeno": "117601",
+            "gpslong": "128.6490254",
+            "gpslati": "35.24458602",
+            "nodeord": "294",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379006078",
+            "nodenm": "명곡다리(명곡교회)",
+            "nodeno": "114241",
+            "gpslong": "128.64566429",
+            "gpslati": "35.24511555",
+            "nodeord": "298",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379006076",
+            "nodenm": "명서시장",
+            "nodeno": "114239",
+            "gpslong": "128.64304684",
+            "gpslati": "35.24687922",
+            "nodeord": "302",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379006074",
+            "nodenm": "명서초등학교",
+            "nodeno": "114237",
+            "gpslong": "128.6406418",
+            "gpslati": "35.2497845",
+            "nodeord": "304",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379006072",
+            "nodenm": "서부경찰서(원흥사)",
+            "nodeno": "114235",
+            "gpslong": "128.63898748",
+            "gpslati": "35.25178736",
+            "nodeord": "307",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379006070",
+            "nodenm": "의창구청",
+            "nodeno": "114233",
+            "gpslong": "128.63629632",
+            "gpslati": "35.25495778",
+            "nodeord": "310",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379006068",
+            "nodenm": "의창스포츠센터",
+            "nodeno": "114231",
+            "gpslong": "128.63374428",
+            "gpslati": "35.25795279",
+            "nodeord": "313",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000366",
+            "nodenm": "소답동",
+            "nodeno": "115311",
+            "gpslong": "128.6257342",
+            "gpslati": "35.26146649",
+            "nodeord": "319",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000361",
+            "nodenm": "의창동환승센터",
+            "nodeno": "115309",
+            "gpslong": "128.6228942",
+            "gpslati": "35.26166344",
+            "nodeord": "321",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000358",
+            "nodenm": "윤병원",
+            "nodeno": "115307",
+            "gpslong": "128.6200302",
+            "gpslati": "35.26179249",
+            "nodeord": "323",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000354",
+            "nodenm": "태광주유소",
+            "nodeno": "115305",
+            "gpslong": "128.6151521",
+            "gpslati": "35.26203265",
+            "nodeord": "326",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000376",
+            "nodenm": "서상삼거리",
+            "nodeno": "115303",
+            "gpslong": "128.6104637",
+            "gpslati": "35.26062297",
+            "nodeord": "330",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000408",
+            "nodenm": "창원역",
+            "nodeno": "115301",
+            "gpslong": "128.60735845",
+            "gpslati": "35.25728335",
+            "nodeord": "333",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000466",
+            "nodenm": "한국전력",
+            "nodeno": "400129",
+            "gpslong": "128.59932395",
+            "gpslati": "35.25127276",
+            "nodeord": "340",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000475",
+            "nodenm": "KT동마산지점",
+            "nodeno": "400127",
+            "gpslong": "128.5979819",
+            "gpslati": "35.25052541",
+            "nodeord": "342",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000502",
+            "nodenm": "구암동육교",
+            "nodeno": "400125",
+            "gpslong": "128.5947137",
+            "gpslati": "35.24875251",
+            "nodeord": "344",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000547",
+            "nodenm": "구암동",
+            "nodeno": "400123",
+            "gpslong": "128.5920785",
+            "gpslati": "35.24728401",
+            "nodeord": "347",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000589",
+            "nodenm": "덕재.롯데캐슬",
+            "nodeno": "400121",
+            "gpslong": "128.5875128",
+            "gpslati": "35.24483093",
+            "nodeord": "351",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000638",
+            "nodenm": "합성동",
+            "nodeno": "400119",
+            "gpslong": "128.5846712",
+            "gpslati": "35.24141101",
+            "nodeord": "356",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000671",
+            "nodenm": "마산시외버스터미널",
+            "nodeno": "630020",
+            "gpslong": "128.5826278",
+            "gpslati": "35.23880033",
+            "nodeord": "360",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000712",
+            "nodenm": "마산역",
+            "nodeno": "400113",
+            "gpslong": "128.5807282",
+            "gpslati": "35.23636743",
+            "nodeord": "363",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000752",
+            "nodenm": "마산역.동마산병원",
+            "nodeno": "400112",
+            "gpslong": "128.5785156",
+            "gpslati": "35.23353866",
+            "nodeord": "365",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000807",
+            "nodenm": "마산우체국",
+            "nodeno": "400110",
+            "gpslong": "128.5762928",
+            "gpslati": "35.23061611",
+            "nodeord": "367",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000389",
+            "nodenm": "3.15아트센터",
+            "nodeno": "408608",
+            "gpslong": "128.57709225",
+            "gpslati": "35.22671986",
+            "nodeord": "373",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000873",
+            "nodenm": "문화방송",
+            "nodeno": "408610",
+            "gpslong": "128.57951086",
+            "gpslati": "35.22485431",
+            "nodeord": "375",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000910",
+            "nodenm": "창원NC파크.마산회원구청",
+            "nodeno": "412805",
+            "gpslong": "128.5838174",
+            "gpslati": "35.22174804",
+            "nodeord": "378",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379000952",
+            "nodenm": "산호시장입구",
+            "nodeno": "312803",
+            "gpslong": "128.58171987",
+            "gpslati": "35.21969293",
+            "nodeord": "380",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001000",
+            "nodenm": "여성회관",
+            "nodeno": "312801",
+            "gpslong": "128.5790712",
+            "gpslati": "35.21710643",
+            "nodeord": "382",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001048",
+            "nodenm": "육호광장",
+            "nodeno": "300125",
+            "gpslong": "128.5760412",
+            "gpslati": "35.21352743",
+            "nodeord": "385",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001121",
+            "nodenm": "삼성생명",
+            "nodeno": "307401",
+            "gpslong": "128.5761165",
+            "gpslati": "35.20887387",
+            "nodeord": "390",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001166",
+            "nodenm": "오동동문화광장",
+            "nodeno": "307403",
+            "gpslong": "128.5765016",
+            "gpslati": "35.20645517",
+            "nodeord": "391",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001219",
+            "nodenm": "어시장",
+            "nodeno": "321907",
+            "gpslong": "128.5753465",
+            "gpslati": "35.20343987",
+            "nodeord": "396",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001224",
+            "nodenm": "KT마산점",
+            "nodeno": "300119",
+            "gpslong": "128.57082208",
+            "gpslati": "35.20299298",
+            "nodeord": "401",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001246",
+            "nodenm": "경남데파트",
+            "nodeno": "300117",
+            "gpslong": "128.5673133",
+            "gpslati": "35.20119382",
+            "nodeord": "409",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001284",
+            "nodenm": "마산합포구청.의료원",
+            "nodeno": "300115",
+            "gpslong": "128.5670795",
+            "gpslati": "35.19785457",
+            "nodeord": "411",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001313",
+            "nodenm": "경동메르빌APT",
+            "nodeno": "300113",
+            "gpslong": "128.5665542",
+            "gpslati": "35.19474443",
+            "nodeord": "415",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001328",
+            "nodenm": "중부경찰서",
+            "nodeno": "300111",
+            "gpslong": "128.5650943",
+            "gpslati": "35.1929213",
+            "nodeord": "417",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001347",
+            "nodenm": "반월민원센터",
+            "nodeno": "300112",
+            "gpslong": "128.5627258",
+            "gpslati": "35.19032106",
+            "nodeord": "418",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001376",
+            "nodenm": "연세병원",
+            "nodeno": "300107",
+            "gpslong": "128.5615655",
+            "gpslati": "35.18717617",
+            "nodeord": "422",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001392",
+            "nodenm": "문화동",
+            "nodeno": "300105",
+            "gpslong": "128.5602312",
+            "gpslati": "35.18458043",
+            "nodeord": "426",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001418",
+            "nodenm": "경남대,서중학교",
+            "nodeno": "300635",
+            "gpslong": "128.5582462",
+            "gpslati": "35.17934343",
+            "nodeord": "430",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001435",
+            "nodenm": "해운초등학교",
+            "nodeno": "314703",
+            "gpslong": "128.5584416",
+            "gpslati": "35.17573489",
+            "nodeord": "434",
+            "updowncd": "1"
+          },
+          {
+            "routeid": "CWB379001000",
+            "nodeid": "CWB379001443",
+            "nodenm": "월영동공원",
+            "nodeno": "314701",
+            "gpslong": "128.5592752",
+            "gpslati": "35.17368043",
+            "nodeord": "436",
+            "updowncd": "1"
+          }
+        ]
+      },
+      "numOfRows": 500,
+      "pageNo": 1,
+      "totalCount": 138
+    }
+  }
+}

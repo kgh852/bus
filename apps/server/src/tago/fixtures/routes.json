@@ -1,0 +1,62 @@
+{
+  "response": {
+    "header": {
+      "resultCode": "00",
+      "resultMsg": "NORMAL SERVICE."
+    },
+    "body": {
+      "items": {
+        "item": [
+          {
+            "routeid": "CWB379000010",
+            "routeno": "1",
+            "routetp": "마을버스",
+            "startnodenm": "신전",
+            "endnodenm": "창원역",
+            "startvehicletime": "0540",
+            "endvehicletime": "2210"
+          },
+          {
+            "routeid": "CWB379000530",
+            "routeno": "53",
+            "routetp": "일반버스",
+            "startnodenm": "월영1차아파트",
+            "endnodenm": "안성종점",
+            "startvehicletime": "0545",
+            "endvehicletime": "2230"
+          },
+          {
+            "routeid": "CWB379001000",
+            "routeno": "100",
+            "routetp": "일반버스",
+            "startnodenm": "월영1차아파트",
+            "endnodenm": "대방동종점",
+            "startvehicletime": "0500",
+            "endvehicletime": "2300"
+          },
+          {
+            "routeid": "CWB379001060",
+            "routeno": "106",
+            "routetp": "일반버스",
+            "startnodenm": "월영1차아파트",
+            "endnodenm": "불모산종점",
+            "startvehicletime": "0500",
+            "endvehicletime": "2246"
+          },
+          {
+            "routeid": "CWB379001600",
+            "routeno": "160",
+            "routetp": "일반버스",
+            "startnodenm": "인의동터미널",
+            "endnodenm": "덕동공영차고지",
+            "startvehicletime": "0510",
+            "endvehicletime": "2305"
+          }
+        ]
+      },
+      "numOfRows": 500,
+      "pageNo": 1,
+      "totalCount": 5
+    }
+  }
+}

@@ -1,8 +1,29 @@
-import { Counter, Histogram, Registry, collectDefaultMetrics } from '@prometheus-io/client';
+import { Counter, Gauge, Histogram, Registry, collectDefaultMetrics } from '@prometheus-io/client';
 import type { NextFunction, Request, Response } from 'express';
 
 export class Metrics {
   readonly registry = new Registry();
+
+  readonly tagoRequests = new Counter({
+    name: 'bus_tago_requests_total',
+    help: 'Calls to TAGO',
+    labelNames: ['operation', 'result'],
+    registers: [this.registry],
+  });
+
+  readonly tagoDropped = new Counter({
+    name: 'bus_tago_dropped_records_total',
+    help: 'Records from TAGO that could not be read',
+    labelNames: ['operation'],
+    registers: [this.registry],
+  });
+
+  readonly tagoRemaining = new Gauge({
+    name: 'bus_tago_remaining',
+    help: 'Calls left today as reported by TAGO',
+    labelNames: ['operation'],
+    registers: [this.registry],
+  });
 
   private readonly requests = new Counter({
     name: 'bus_http_requests_total',

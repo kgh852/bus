@@ -1,0 +1,197 @@
+{
+  "response": {
+    "header": {
+      "resultCode": "00",
+      "resultMsg": "NORMAL SERVICE."
+    },
+    "body": {
+      "items": {
+        "item": [
+          {
+            "routenm": "100",
+            "routetp": "일반버스",
+            "vehicleno": "경남71자5190",
+            "gpslong": "128.576589",
+            "gpslati": "35.206844",
+            "nodeid": "CWB379001175",
+            "nodenm": "오동동문화광장",
+            "nodeord": "46"
+          },
+          {
+            "routenm": "100",
+            "routetp": "일반버스",
+            "vehicleno": "경남71자5043",
+            "gpslong": "128.599341",
+            "gpslati": "35.250936",
+            "nodeid": "CWB379000477",
+            "nodenm": "한국전력",
+            "nodeord": "96"
+          },
+          {
+            "routenm": "100",
+            "routetp": "일반버스",
+            "vehicleno": "경남71자5136",
+            "gpslong": "128.56765",
+            "gpslati": "35.20228",
+            "nodeid": "CWB3800009100",
+            "nodenm": "KT마산점",
+            "nodeord": "405"
+          },
+          {
+            "routenm": "100",
+            "routetp": "일반버스",
+            "vehicleno": "경남71자5115",
+            "gpslong": "128.561022",
+            "gpslati": "35.178337",
+            "nodeid": "CWB379001443",
+            "nodenm": "월영동공원",
+            "nodeord": "436"
+          },
+          {
+            "routenm": "100",
+            "routetp": "일반버스",
+            "vehicleno": "경남71자5152",
+            "gpslong": "128.55946",
+            "gpslati": "35.182821",
+            "nodeid": "CWB3800041200",
+            "nodenm": "경남대,서중학교",
+            "nodeord": "9"
+          },
+          {
+            "routenm": "100",
+            "routetp": "일반버스",
+            "vehicleno": "경남71자5030",
+            "gpslong": "128.575599",
+            "gpslati": "35.228339",
+            "nodeid": "CWB3800017500",
+            "nodenm": "3.15아트센터",
+            "nodeord": "67"
+          },
+          {
+            "routenm": "100",
+            "routetp": "일반버스",
+            "vehicleno": "경남71자5044",
+            "gpslong": "128.527701",
+            "gpslati": "35.19442",
+            "nodeid": "CWB3800037400",
+            "nodenm": "월영동공원",
+            "nodeord": "437"
+          },
+          {
+            "routenm": "100",
+            "routetp": "일반버스",
+            "vehicleno": "경남71자4007",
+            "gpslong": "128.658562",
+            "gpslati": "35.24467",
+            "nodeid": "CWB3790068100",
+            "nodenm": "코오롱APT 앞",
+            "nodeord": "147"
+          },
+          {
+            "routenm": "100",
+            "routetp": "일반버스",
+            "vehicleno": "경남71자5038",
+            "gpslong": "128.688714",
+            "gpslati": "35.237593",
+            "nodeid": "CWB379000656",
+            "nodenm": "도립미술관",
+            "nodeord": "175"
+          },
+          {
+            "routenm": "100",
+            "routetp": "일반버스",
+            "vehicleno": "경남71자4002",
+            "gpslong": "128.696804",
+            "gpslati": "35.212808",
+            "nodeid": "CWB3790003800",
+            "nodenm": "상남도서관",
+            "nodeord": "201"
+          },
+          {
+            "routenm": "100",
+            "routetp": "일반버스",
+            "vehicleno": "경남71자5106",
+            "gpslong": "128.560932",
+            "gpslati": "35.178416",
+            "nodeid": "CWB379001443",
+            "nodenm": "월영동공원",
+            "nodeord": "436"
+          },
+          {
+            "routenm": "100",
+            "routetp": "일반버스",
+            "vehicleno": "경남71자4000",
+            "gpslong": "128.705569",
+            "gpslati": "35.204203",
+            "nodeid": "CWB379001141",
+            "nodenm": "남산초등학교",
+            "nodeord": "210"
+          },
+          {
+            "routenm": "100",
+            "routetp": "일반버스",
+            "vehicleno": "경남71자5119",
+            "gpslong": "128.563728",
+            "gpslati": "35.135251",
+            "nodeid": "CWB379001443",
+            "nodenm": "월영동공원",
+            "nodeord": "436"
+          },
+          {
+            "routenm": "100",
+            "routetp": "일반버스",
+            "vehicleno": "경남71자5026",
+            "gpslong": "128.678546",
+            "gpslati": "35.246994",
+            "nodeid": "CWB3790067600",
+            "nodenm": "경남대표도서관입구",
+            "nodeord": "274"
+          },
+          {
+            "routenm": "100",
+            "routetp": "일반버스",
+            "vehicleno": "경남71자5032",
+            "gpslong": "128.642908",
+            "gpslati": "35.247064",
+            "nodeid": "CWB379006076",
+            "nodenm": "명서시장",
+            "nodeord": "302"
+          },
+          {
+            "routenm": "100",
+            "routetp": "일반버스",
+            "vehicleno": "경남71자5025",
+            "gpslong": "128.587764",
+            "gpslati": "35.244928",
+            "nodeid": "CWB379000589",
+            "nodenm": "덕재.롯데캐슬",
+            "nodeord": "351"
+          },
+          {
+            "routenm": "100",
+            "routetp": "일반버스",
+            "vehicleno": "경남71자5186",
+            "gpslong": "128.560857",
+            "gpslati": "35.17837",
+            "nodeid": "CWB3800037400",
+            "nodenm": "월영동공원",
+            "nodeord": "437"
+          },
+          {
+            "routenm": "100",
+            "routetp": "일반버스",
+            "vehicleno": "경남71자5047",
+            "gpslong": "128.578082",
+            "gpslati": "35.215902",
+            "nodeid": "CWB379001000",
+            "nodenm": "여성회관",
+            "nodeord": "382"
+          }
+        ]
+      },
+      "numOfRows": 500,
+      "pageNo": 1,
+      "totalCount": 18
+    }
+  }
+}
