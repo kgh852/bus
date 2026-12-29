@@ -11,6 +11,7 @@ export interface BusProperties {
   kind: Kind;
   bearing: number | null;
   faded: boolean;
+  chosen: boolean;
 }
 
 export type BusFeature = Feature<Point, BusProperties>;
@@ -37,7 +38,7 @@ export class BusMotion {
   private shown = new Map<string, Shown>();
 
   features(view: LiveView, index: CatalogIndex, selection: Selection, now: number): BusFeature[] {
-    const sweepMs = Math.min(view.status?.sweepMs ?? LONGEST_SWEEP_MS, LONGEST_SWEEP_MS);
+    const sweepMs = movingSweep(view);
     const oldest = view.status ? now - staleAfter(view.status) : 0;
     const next = new Map<string, Shown>();
     const features: BusFeature[] = [];
@@ -62,6 +63,7 @@ export class BusMotion {
             kind,
             bearing,
             faded: selection.routeId !== null && selection.routeId !== routeId,
+            chosen: selection.routeId === routeId,
           },
         });
       }
@@ -69,6 +71,15 @@ export class BusMotion {
     this.shown = next;
     return features;
   }
+
+  find(routeId: string, plate: string): LatLng | null {
+    return this.shown.get(`${routeId} ${plate}`) ?? null;
+  }
+}
+
+function movingSweep({ status }: LiveView): number {
+  if (status && status.state !== 'live') return 0;
+  return Math.min(status?.sweepMs ?? LONGEST_SWEEP_MS, LONGEST_SWEEP_MS);
 }
 
 function move(before: Shown | undefined, fix: Fix, kind: Kind, target: LatLng, now: number): Shown {
