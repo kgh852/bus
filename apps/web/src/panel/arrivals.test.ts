@@ -18,7 +18,7 @@ it.each([
   [223, 3, 0, '3분 · 3정거장 전'],
   [223, 3, 60, '2분 · 3정거장 전'],
   [223, 3, 170, '곧 도착'],
-  [0, 0, 0, '곧 도착'],
+  [5, 0, 0, '곧 도착'],
   [59, 1, 0, '곧 도착'],
   [60, 1, 0, '1분 · 1정거장 전'],
   [223, 3, 600, '곧 도착'],
@@ -53,4 +53,10 @@ it('drops a bus that should have come over two minutes ago', () => {
   const board = { stopId: 's1', fetchedAt: NOW, arrivals: [arrival(60, 1), arrival(600, 6)] };
   expect(arrivalRows(board, index, NOW + 170_000)).toHaveLength(2);
   expect(arrivalRows(board, index, NOW + 190_000)).toHaveLength(1);
+});
+
+it('leaves out a bus that has already passed', () => {
+  const index = indexCatalog(catalog());
+  const board = { stopId: 's1', fetchedAt: NOW, arrivals: [arrival(0, 0), arrival(600, 6)] };
+  expect(arrivalRows(board, index, NOW).map((row) => row.text)).toEqual(['10분 · 6정거장 전']);
 });

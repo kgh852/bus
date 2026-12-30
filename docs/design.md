@@ -53,7 +53,9 @@ Login, alerts, delay statistics, stored position history, other cities, route pl
 |---|---|
 | Open the page | Every running bus. Estimated ones are drawn lighter. |
 | Click a bus or pick a route | Its stops and line appear, other buses fade, positions are real and refresh every 5 seconds |
-| Click a stop | Arrivals: route, minutes, stops left, low-floor bus or not. Refreshed every 30 seconds, counted down in between |
+| Click or search a stop | Every route that stops there. Arrivals: route, minutes, stops left, low-floor bus or not, refreshed every 30 seconds and counted down in between; then the routes with no bus coming |
+| The same with a route chosen | That route first: its next four buses and how far apart they are now. The route stays chosen only if it stops there |
+| Zoom | All stops as dots from zoom 12.5 and with names from 13; stops of the chosen route from 10 and 10.5. Names that would overlap are left out |
 | Click an arrival | The map moves to that vehicle, matched by its number plate |
 | My location | Nearby stops. The position stays in the browser and is never sent to the server |
 | Hide the tab, or no input for 10 minutes | Updates stop. Coming back or pressing "계속 보기" resumes them |
@@ -81,7 +83,9 @@ Measured on 2026-12-29 between about 10:20 and 11:10, from the owner's PC:
 | Responses carry no measurement time | We show when we fetched it, not when the bus was there |
 | The stop number (`nodeord`) of a bus is often missing from the route's stop list, and can be hundreds of metres from its coordinates | It tells the direction only; the coordinates tell the position |
 | One stop list covers both directions, with gaps in its numbers | A route is one path, there and back |
-| `arrtime` is in seconds. `0` appeared together with 0 stops left | Shown as "곧 도착". That meaning is assumed, not confirmed |
+| `arrtime` is in seconds. `0` with 0 stops left is a bus that has passed: all 22 found on 2026-12-30 were 293 m to 3.2 km beyond the stop | Left out |
+| Arrivals name only the next bus of a route, rarely two | The buses behind it are worked out from their positions |
+| `GetRouteInfoIem` has headways for Saturday and Sunday, but the weekday one is missing for 167 of 169 routes and 0 for the other two (2026-12-30) | Not used. The page shows how far apart the coming buses are now |
 
 Not known yet: when the daily limit resets, and whether a higher limit will be granted.
 
@@ -212,6 +216,10 @@ minutes:
 These are medians. At 180 s one bus in ten was more than about 800 m off. A measured speed is better only
 for the first minute, because it catches a red light or a clear road and carries it too far, so every
 bus gets the same speed. 95 % of positions were within 300 m of their route.
+
+Minutes for the buses behind the next one of a chosen route use the distance along the path at 7 m/s and are shown
+with "약". On 2026-12-30 around 08:50, 30 arrivals more than 5 minutes away matched TAGO's own times best near that
+speed. A bus still at the first stop is left out, and waiting at the turn is not counted.
 
 This is one weekday morning. `bus_estimate_error_meters`, the distance between the estimate and the next
 real position, keeps measuring. Target: median under 300 m at the 3-minute interval. If it is missed,

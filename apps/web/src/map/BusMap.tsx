@@ -24,7 +24,10 @@ setWorkerUrl(workerUrl);
 const CITY: [number, number, number, number] = [128.52, 35.13, 128.73, 35.29];
 const FRAME_MS = 100;
 const NUMBERS_FROM_ZOOM = 12.5;
-const STOPS_FROM_ZOOM = 14.5;
+const STOPS_FROM_ZOOM = 12.5;
+const STOP_NAMES_FROM_ZOOM = 13;
+const ROUTE_STOPS_FROM_ZOOM = 10;
+const ROUTE_STOP_NAMES_FROM_ZOOM = 10.5;
 const CLOSE_ZOOM = 15.5;
 const TOUCH_PIXELS = 12;
 const NONE: FeatureCollection = { type: 'FeatureCollection', features: [] };
@@ -132,9 +135,18 @@ function addBusLayers(map: MapLibre): void {
     layout: { 'line-join': 'round', 'line-cap': 'round' },
     paint: { 'line-color': ['get', 'color'], 'line-width': 4, 'line-opacity': 0.45 },
   });
-  addCircles(map, 'stops', '#7b8694', 4, STOPS_FROM_ZOOM);
-  addCircles(map, 'route-stops', '#14181f', 4, 11);
+  addCircles(map, 'stops', '#7b8694', growing(STOPS_FROM_ZOOM, 2, 15, 5), STOPS_FROM_ZOOM);
+  addCircles(
+    map,
+    'route-stops',
+    '#14181f',
+    growing(ROUTE_STOPS_FROM_ZOOM, 2, 14, 5),
+    ROUTE_STOPS_FROM_ZOOM,
+  );
   addCircles(map, 'stop', '#e07a00', 8, 0);
+  addNames(map, 'stops', '#4a5461', STOP_NAMES_FROM_ZOOM);
+  addNames(map, 'route-stops', '#14181f', ROUTE_STOP_NAMES_FROM_ZOOM);
+  addNames(map, 'stop', '#a35800', 0);
   addCircles(map, 'here', '#0a84ff', 7, 0);
   const overlap = { 'icon-allow-overlap': true, 'icon-ignore-placement': true } as const;
   const bearing: ExpressionSpecification = ['coalesce', ['get', 'bearing'], 0];
@@ -166,7 +178,42 @@ function addBusLayers(map: MapLibre): void {
   });
 }
 
-function addCircles(map: MapLibre, id: string, color: string, radius: number, minzoom: number) {
+function growing(zoom: number, radius: number, laterZoom: number, laterRadius: number) {
+  const steps = ['interpolate', ['linear'], ['zoom'], zoom, radius, laterZoom, laterRadius];
+  return steps as ExpressionSpecification;
+}
+
+function namesOf(source: string): string {
+  return `${source}-names`;
+}
+
+function addNames(map: MapLibre, places: string, color: string, minzoom: number): void {
+  const source = namesOf(places);
+  map.addSource(source, { type: 'geojson', data: NONE });
+  map.addLayer({
+    id: source,
+    type: 'symbol',
+    source,
+    minzoom,
+    layout: {
+      'text-field': ['get', 'name'],
+      'text-font': ['Noto Sans Regular'],
+      'text-size': 13,
+      'text-anchor': 'top',
+      'text-offset': [0, 0.7],
+      'text-padding': 4,
+    },
+    paint: { 'text-color': color, 'text-halo-color': '#ffffff', 'text-halo-width': 2 },
+  });
+}
+
+function addCircles(
+  map: MapLibre,
+  id: string,
+  color: string,
+  radius: number | ExpressionSpecification,
+  minzoom: number,
+) {
   map.addLayer({
     id,
     type: 'circle',
@@ -176,18 +223,18 @@ function addCircles(map: MapLibre, id: string, color: string, radius: number, mi
       'circle-radius': radius,
       'circle-color': '#ffffff',
       'circle-stroke-color': color,
-      'circle-stroke-width': radius / 2,
+      'circle-stroke-width': typeof radius === 'number' ? radius / 2 : 2,
     },
   });
 }
 
-function pointsOf(places: (LatLng & { id?: string })[]): FeatureCollection {
+function pointsOf(places: (LatLng & { id?: string; name?: string })[]): FeatureCollection {
   return {
     type: 'FeatureCollection',
-    features: places.map(({ id, lat, lng }) => ({
+    features: places.map(({ id, name, lat, lng }) => ({
       type: 'Feature',
       geometry: { type: 'Point', coordinates: [lng, lat] },
-      properties: { id },
+      properties: { id, name },
     })),
   };
 }
@@ -234,6 +281,7 @@ class Places {
 
   private set(source: string, data: FeatureCollection): void {
     this.map.getSource<GeoJSONSource>(source)?.setData(data);
+    this.map.getSource<GeoJSONSource>(namesOf(source))?.setData(data);
   }
 }
 

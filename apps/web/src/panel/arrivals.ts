@@ -24,7 +24,7 @@ export function arrivalRows(
   now: number,
 ): ArrivalRow[] {
   return arrivals
-    .filter((arrival) => secondsLeft(arrival, fetchedAt, now) > -OVERDUE_SECONDS)
+    .filter((arrival) => !hasPassed(arrival) && !isOverdue(arrival, fetchedAt, now))
     .toSorted((a, b) => a.seconds - b.seconds)
     .flatMap((arrival, i) => {
       const route = index.routes.get(arrival.routeId);
@@ -33,18 +33,26 @@ export function arrivalRows(
         key: `${arrival.routeId} ${arrival.plate ?? i}`,
         route,
         plate: arrival.plate,
-        heading: heading(route, stopId),
+        heading: headingAt(route, stopId),
         text: arrivalText(arrival, fetchedAt, now),
         lowFloor: arrival.lowFloor,
       };
     });
 }
 
-function secondsLeft(arrival: Arrival, fetchedAt: number, now: number): number {
+export function hasPassed(arrival: Arrival): boolean {
+  return arrival.seconds === 0 && arrival.stopsLeft === 0;
+}
+
+export function isOverdue(arrival: Arrival, fetchedAt: number, now: number): boolean {
+  return secondsLeft(arrival, fetchedAt, now) <= -OVERDUE_SECONDS;
+}
+
+export function secondsLeft(arrival: Arrival, fetchedAt: number, now: number): number {
   return arrival.seconds - Math.max(0, now - fetchedAt) / 1000;
 }
 
-function heading(route: Route, stopId: string): string {
+export function headingAt(route: Route, stopId: string): string {
   const stop = route.stops.find((candidate) => candidate.stopId === stopId);
   return stop?.direction === 1 ? route.startName : route.endName;
 }
