@@ -28,6 +28,8 @@ const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 const REFRESH_HOUR_UTC = 19;
+const FIRST_RETRY_MS = MINUTE;
+const LONGEST_RETRY_MS = HOUR;
 const DATABASE_RETRY_MS = 2_000;
 const FETCHES_AT_ONCE = 2;
 const MOST_FAILURES = 0.1;
@@ -94,7 +96,7 @@ export class CatalogService {
     try {
       const stored = await this.store.load();
       if (stored) this.becomeReady(stored);
-      else await this.loadFirst(MINUTE);
+      else await this.loadFirst(FIRST_RETRY_MS);
     } catch (error) {
       this.log.error(`catalog database is not available: ${(error as Error).message}`);
       this.later(DATABASE_RETRY_MS, () => this.loadStored());
@@ -107,7 +109,7 @@ export class CatalogService {
       this.becomeReady(this.catalog as Catalog);
     } catch (error) {
       this.log.error(`first catalog load failed: ${(error as Error).message}`);
-      this.later(retryMs, () => this.loadFirst(Math.min(retryMs * 2, HOUR)));
+      this.later(retryMs, () => this.loadFirst(longer(retryMs)));
     }
   }
 
@@ -118,12 +120,17 @@ export class CatalogService {
   }
 
   private scheduleRefresh(): void {
-    this.later(msUntilRefresh(Date.now()), async () => {
+    this.later(msUntilRefresh(Date.now()), () => this.refreshOrRetry(FIRST_RETRY_MS));
+  }
+
+  private async refreshOrRetry(retryMs: number): Promise<void> {
+    try {
+      await this.refresh();
       this.scheduleRefresh();
-      await this.refresh().catch((error: Error) =>
-        this.log.error(`catalog refresh failed, keeping the old one: ${error.message}`),
-      );
-    });
+    } catch (error) {
+      this.log.error(`catalog refresh failed, keeping the old one: ${(error as Error).message}`);
+      this.later(retryMs, () => this.refreshOrRetry(longer(retryMs)));
+    }
   }
 
   private later(ms: number, job: () => Promise<void>): void {
@@ -167,6 +174,10 @@ export class CatalogService {
     const stops = earlier.stops.flatMap(({ stopId }) => this.stops.get(stopId) ?? []);
     return { route: { ...summary, stops: earlier.stops }, stops };
   }
+}
+
+function longer(retryMs: number): number {
+  return Math.min(retryMs * 2, LONGEST_RETRY_MS);
 }
 
 export function msUntilRefresh(now: number): number {

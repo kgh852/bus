@@ -25,15 +25,19 @@ describe('TagoClient', () => {
   let requests: URL[];
   let metrics: Metrics;
   let limiter: Limiter;
+  let warnings: string[];
   let client: TagoClient;
   let close: () => void;
   let baseUrl: string;
 
   const createClient = (timeoutMs?: number) =>
-    new TagoClient({ key: KEY, cityCode: '38010', baseUrl, timeoutMs }, limiter, metrics);
+    new TagoClient({ key: KEY, cityCode: '38010', baseUrl, timeoutMs }, limiter, metrics, {
+      warn: (message) => warnings.push(message),
+    });
 
   beforeEach(async () => {
     requests = [];
+    warnings = [];
     const server = createServer((request, response) => {
       requests.push(new URL(request.url ?? '', 'http://tago'));
       handler(request, response);
@@ -176,6 +180,36 @@ describe('TagoClient', () => {
     handler = (request) => request.socket.destroy();
     expect((await failure(client.positions('r'))).kind).toBe('network');
     expect(requests).toHaveLength(4);
+  });
+
+  it('keeps the gap between calls when it tries again', async () => {
+    limiter = new Limiter(500);
+    client = createClient();
+    const times: number[] = [];
+    handler = (request, response) => {
+      times.push(performance.now());
+      if (times.length === 1) request.socket.destroy();
+      else response.end(fixture('positions'));
+    };
+    await client.positions('r');
+    expect(times).toHaveLength(2);
+    expect((times[1] ?? 0) - (times[0] ?? 0)).toBeGreaterThan(250);
+  });
+
+  it('warns once when TAGO holds back a part of a list', async () => {
+    const list = (totalCount: unknown) =>
+      JSON.stringify({
+        response: { header: { resultCode: '00' }, body: { items: { item: [bus] }, totalCount } },
+      });
+    handler = answer(list(1));
+    await client.positions('r');
+    handler = answer(list('nonsense'));
+    expect(await client.positions('r')).toHaveLength(1);
+    expect(warnings).toEqual([]);
+    handler = answer(list('501'));
+    expect(await client.positions('r')).toHaveLength(1);
+    await client.positions('r');
+    expect(warnings).toEqual(['tago positions sent 1 of 501 records']);
   });
 
   it('gives up on silence', async () => {

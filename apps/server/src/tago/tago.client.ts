@@ -4,8 +4,9 @@ import type { Metrics } from '../ops/metrics.js';
 import type { Limiter } from './limiter.js';
 import {
   arrivalRecord,
+  type Page,
   positionRecord,
-  readItems,
+  readPage,
   readReasonCode,
   routeRecord,
   routeStopRecord,
@@ -30,6 +31,8 @@ export interface Budget {
 
 export type TagoErrorKind = 'timeout' | 'network' | 'throttled' | 'exhausted' | 'key' | 'upstream';
 
+const UNANSWERED: ReadonlySet<TagoErrorKind> = new Set(['timeout', 'network']);
+
 export class TagoError extends Error {
   constructor(
     readonly operation: Operation,
@@ -46,6 +49,10 @@ export interface TagoOptions {
   timeoutMs?: number;
 }
 
+export interface TagoLog {
+  warn(message: string): void;
+}
+
 interface Answer {
   status: number;
   body: string;
@@ -53,11 +60,13 @@ interface Answer {
 
 export class TagoClient {
   private readonly budgets = new Map<Operation, Budget>();
+  private readonly cutShort = new Set<Operation>();
 
   constructor(
     private readonly options: TagoOptions,
     private readonly limiter: Limiter,
     private readonly metrics: Metrics,
+    private readonly log: TagoLog,
   ) {}
 
   routes(): Promise<RouteSummary[]> {
@@ -89,7 +98,7 @@ export class TagoClient {
     parameters: Record<string, string>,
     record: z.ZodType<T>,
   ): Promise<T[]> {
-    const items = await this.limiter.run(() => this.request(operation, parameters));
+    const items = await this.request(operation, parameters);
     const records: T[] = [];
     for (const item of items) {
       const parsed = record.safeParse(item);
@@ -104,9 +113,7 @@ export class TagoClient {
     parameters: Record<string, string>,
   ): Promise<unknown[]> {
     try {
-      const answer = await this.fetchTwice(operation, parameters);
-      const items = this.readAnswer(operation, answer);
-      this.limiter.succeeded();
+      const items = await this.askTwice(operation, parameters);
       this.metrics.tagoRequests.inc({ operation, result: 'ok' });
       return items;
     } catch (error) {
@@ -117,14 +124,22 @@ export class TagoClient {
     }
   }
 
-  private async fetchTwice(
+  private async askTwice(
     operation: Operation,
     parameters: Record<string, string>,
-  ): Promise<Answer> {
+  ): Promise<unknown[]> {
+    const ask = () =>
+      this.limiter.run(async () => {
+        const answer = await this.fetchOnce(operation, parameters);
+        const items = this.readAnswer(operation, answer);
+        this.limiter.succeeded();
+        return items;
+      });
     try {
-      return await this.fetchOnce(operation, parameters);
-    } catch {
-      return this.fetchOnce(operation, parameters);
+      return await ask();
+    } catch (error) {
+      if (error instanceof TagoError && UNANSWERED.has(error.kind)) return ask();
+      throw error;
     }
   }
 
@@ -164,9 +179,16 @@ export class TagoClient {
   private readAnswer(operation: Operation, answer: Answer): unknown[] {
     if (answer.status === 429) throw this.throttled(operation, answer.body);
     if (answer.status === 401 || answer.status === 403) throw new TagoError(operation, 'key');
-    const items = answer.status === 200 ? readItems(answer.body) : null;
-    if (!items) throw new TagoError(operation, 'upstream');
-    return items;
+    const page = answer.status === 200 ? readPage(answer.body) : null;
+    if (!page) throw new TagoError(operation, 'upstream');
+    this.warnWhenCutShort(operation, page);
+    return page.items;
+  }
+
+  private warnWhenCutShort(operation: Operation, { items, total }: Page): void {
+    if (total <= items.length || this.cutShort.has(operation)) return;
+    this.cutShort.add(operation);
+    this.log.warn(`tago ${operation} sent ${items.length} of ${total} records`);
   }
 
   private throttled(operation: Operation, body: string): TagoError {

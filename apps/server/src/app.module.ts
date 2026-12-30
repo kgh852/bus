@@ -35,6 +35,7 @@ export class AppModule {
               { key: config.tagoKey, cityCode: config.cityCode, baseUrl: config.tagoUrl },
               new Limiter(),
               metrics,
+              log,
             ),
         },
         {
