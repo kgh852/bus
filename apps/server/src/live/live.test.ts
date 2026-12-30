@@ -2,7 +2,8 @@ import { Module } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import type { RoutePositions, Snapshot } from '@bus/shared';
-import { connect } from 'node:net';
+import { createServer } from 'node:http';
+import { type AddressInfo, connect } from 'node:net';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CatalogService } from '../catalog/catalog.service.js';
 import { Metrics } from '../ops/metrics.js';
@@ -132,6 +133,23 @@ describe('GET /api/live', () => {
     const next = positions('r2');
     live.setPositions(next);
     await vi.waitFor(() => expect(client.events[1]).toEqual({ type: 'positions', data: next }));
+  });
+
+  it('does not count a visitor who left before the stream opened', async () => {
+    let opened = false;
+    const server = createServer((_, response) => {
+      response.once('close', () => {
+        streams.open({ routeId: 'r1', stopId: null }, 'a', 'v1', response as never);
+        opened = true;
+      });
+      socket.destroy();
+    });
+    await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
+    const socket = connect((server.address() as AddressInfo).port, '127.0.0.1');
+    socket.write('GET / HTTP/1.1\r\nhost: a\r\n\r\n');
+    await vi.waitFor(() => expect(opened).toBe(true));
+    server.close();
+    expect(viewers.count).toBe(0);
   });
 
   it('sets headers that keep proxies from holding the stream back', async () => {

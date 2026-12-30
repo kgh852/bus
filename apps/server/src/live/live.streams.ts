@@ -38,6 +38,7 @@ export class LiveStreams {
   }
 
   open(viewer: Viewer, address: string, catalogVersion: string, response: Response): void {
+    if (response.destroyed) return;
     if (this.closed) return void response.status(503).end();
     const place = this.limits.take(address);
     if (typeof place === 'string') {
