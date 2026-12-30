@@ -232,16 +232,17 @@ The first version accepts that; road geometry from OpenStreetMap is the next ste
 
 | What happens | What the app does |
 |---|---|
-| TAGO times out or drops a connection | 5 s timeout, one retry, then wait for the next turn. The old position stays and ages |
+| TAGO times out or drops a connection | 5 s timeout, one retry that waits its turn like any other call, then the next round. The old position stays and ages |
 | HTTP 429 for too many calls in a second | Pause all calls, starting at 5 s and doubling to 60 s |
 | Error inside an HTTP 200 body, or a field that does not parse | Counted and dropped. One bad bus does not drop its route |
 | No answer for 30 seconds | Collection goes on, the page says live data is unavailable and buses stand still |
 | Arrivals fail or are used up | The map is not affected, a stop says its arrivals cannot be loaded |
 | Key rejected | Collection stops, an error is logged and counted, the page says live data is unavailable |
-| Postgres down after start | No effect until the next catalog refresh |
+| Postgres down after start | No effect until the next catalog refresh, which is tried again until it can be stored |
 | Postgres down at start | Not ready until it answers |
 | First start with an empty database | Loads the catalog from TAGO, about 170 calls, and is not ready until then |
-| Catalog refresh fails halfway | The previous catalog stays; it is replaced only as a whole |
+| Catalog refresh fails | The previous catalog stays; it is replaced only as a whole. Tried again after 1 minute, doubling to 1 hour, until it works |
+| TAGO has more records than the 500 asked for | The rest is missing; a warning is logged once per operation. In Changwon the longest list has 198 |
 | Map background unavailable | Buses move over an empty background |
 | Restart or deploy | Streams close, browsers reconnect, positions fill again |
 

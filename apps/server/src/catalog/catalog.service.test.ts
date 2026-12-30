@@ -108,6 +108,30 @@ describe('CatalogService', () => {
     expect(tago.calls).toBe(63);
   });
 
+  it('tries a failed refresh again, less and less often, until it works', async () => {
+    service.start();
+    await wait(1_000);
+    tago.broken.add('routes');
+    tago.calls = 0;
+    await wait(60 * 60_000);
+    expect(tago.calls).toBe(1);
+    await wait(60_000);
+    expect(tago.calls).toBe(2);
+    await wait(60_000);
+    expect(tago.calls).toBe(2);
+    await wait(60_000);
+    expect(tago.calls).toBe(3);
+    await wait(24 * 3_600_000);
+    expect(tago.calls).toBeLessThan(35);
+    tago.broken.clear();
+    tago.extra = '-moved';
+    await wait(60 * 60_000);
+    expect(service.hasStop('r1-b-moved')).toBe(true);
+    tago.calls = 0;
+    await wait(24 * 3_600_000);
+    expect(tago.calls).toBe(21);
+  });
+
   it('keeps the earlier stops of a route that failed', async () => {
     await service.refresh();
     tago.extra = '-moved';

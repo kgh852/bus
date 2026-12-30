@@ -89,6 +89,7 @@ const envelope = z.object({
         z.object({ item: z.union([z.array(z.unknown()), z.unknown()]) }),
         z.literal('').transform(() => ({ item: [] })),
       ]),
+      totalCount: number.optional().catch(undefined),
     }),
   }),
 });
@@ -106,11 +107,17 @@ export function readReasonCode(body: string): string | null {
 
 const SUCCESS = '00';
 
-export function readItems(body: string): unknown[] | null {
+export interface Page {
+  items: unknown[];
+  total: number;
+}
+
+export function readPage(body: string): Page | null {
   const parsed = envelope.safeParse(toJson(body));
   if (!parsed.success || parsed.data.response.header.resultCode !== SUCCESS) return null;
-  const { item } = parsed.data.response.body.items;
-  return Array.isArray(item) ? item : [item];
+  const { items: list, totalCount } = parsed.data.response.body;
+  const items = Array.isArray(list.item) ? list.item : [list.item];
+  return { items, total: totalCount ?? items.length };
 }
 
 function toJson(body: string): unknown {
