@@ -8,6 +8,7 @@ import { nearbyStops } from './map/nearby.js';
 import type { ArrivalRow } from './panel/arrivals.js';
 import { NearbyStops, SearchResults } from './panel/lists.js';
 import { RoutePanel } from './panel/RoutePanel.js';
+import { stopsAt } from './panel/coming.js';
 import { StatusBar } from './panel/StatusBar.js';
 import { StopPanel } from './panel/StopPanel.js';
 import { type IdleWatch, watchIdle } from './session/idle.js';
@@ -15,6 +16,12 @@ import { readSelection, selectionUrl } from './session/url.js';
 
 const store = new BusStore(fetchCatalog, EventSource);
 const NOWHERE = { routeId: null, stopId: null };
+
+function chosenRouteAt(stopId: string): string | null {
+  const { index, selection } = store.read();
+  const route = index?.routes.get(selection.routeId ?? '');
+  return route && stopsAt(route, stopId) ? route.id : null;
+}
 
 export function App() {
   const { index, view, selection, paused } = useSyncExternalStore(store.subscribe, store.read);
@@ -68,14 +75,14 @@ export function App() {
 
   const chooseBus = useCallback((routeId: string) => choose({ routeId, stopId: null }), [choose]);
   const chooseStop = useCallback(
-    (stopId: string) => choose({ routeId: store.read().selection.routeId, stopId }),
+    (stopId: string) => choose({ routeId: chosenRouteAt(stopId), stopId }),
     [choose],
   );
-  const openStop = (stop: Stop, routeId: string | null) =>
-    choose({ routeId, stopId: stop.id }, { stopId: stop.id });
+  const openStop = (stop: Stop) =>
+    choose({ routeId: chosenRouteAt(stop.id), stopId: stop.id }, { stopId: stop.id });
   const openRoute = (route: Route) =>
     choose({ routeId: route.id, stopId: null }, { routeId: route.id });
-  const openArrival = ({ route, plate }: ArrivalRow) =>
+  const openArrival = ({ route, plate }: Pick<ArrivalRow, 'route' | 'plate'>) =>
     choose({ routeId: route.id, stopId: selection.stopId }, { routeId: route.id, plate });
 
   const locate = () => {
@@ -99,22 +106,11 @@ export function App() {
   const details = () => {
     if (!index) return text && <p className="empty">노선과 정류장을 불러오는 중</p>;
     if (text.trim()) {
-      return (
-        <SearchResults
-          text={text}
-          index={index}
-          onRoute={openRoute}
-          onStop={(found) => openStop(found, null)}
-        />
-      );
+      return <SearchResults text={text} index={index} onRoute={openRoute} onStop={openStop} />;
     }
     if (listing && here) {
       return (
-        <NearbyStops
-          nearby={nearbyStops(index.catalog, here)}
-          index={index}
-          onStop={(found) => openStop(found, null)}
-        />
+        <NearbyStops nearby={nearbyStops(index.catalog, here)} index={index} onStop={openStop} />
       );
     }
     if (stop) {
@@ -125,6 +121,7 @@ export function App() {
           index={index}
           view={view}
           onArrival={openArrival}
+          onRoute={(chosen) => choose({ routeId: chosen.id, stopId: stop.id })}
           onClose={() => choose({ routeId: selection.routeId, stopId: null })}
         />
       );
@@ -135,7 +132,7 @@ export function App() {
           route={route}
           index={index}
           view={view}
-          onStop={(found) => openStop(found, route.id)}
+          onStop={openStop}
           onClose={() => choose(NOWHERE)}
         />
       );

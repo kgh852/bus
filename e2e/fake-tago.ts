@@ -58,6 +58,7 @@ function items(operation: string, id: string | null): object[] {
   if (operation === 'GetSttnAcctoArvlPrearngeInfoList') {
     return [
       { nodeid: id, routeid: 'R100', arrtime: 400, arrprevstationcnt: 4, vehicletp: '저상버스' },
+      { nodeid: id, routeid: 'R200', arrtime: 0, arrprevstationcnt: 0, vehicletp: '일반차량' },
       { nodeid: id, routeid: 'R200', arrtime: 30, arrprevstationcnt: 1, vehicletp: '일반차량' },
     ];
   }

@@ -43,18 +43,24 @@ test('shows every bus, without the key anywhere', async ({ page }) => {
   expect(problems).toEqual([]);
 });
 
-test('shows buses while the background hangs', async ({ page }) => {
+test('shows buses and stops while the background and its fonts hang', async ({ page }) => {
   await page.route('https://tiles.openfreemap.org/**', async (route) => {
     if (!route.request().url().includes('/styles/')) return;
+    const glyphs = 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf';
     const tiles = ['https://tiles.openfreemap.org/{z}/{x}/{y}.pbf'];
     const layer = { id: 'roads', type: 'line', source: 'map', 'source-layer': 'roads' };
     await route.fulfill({
       headers: { 'access-control-allow-origin': '*' },
-      json: { version: 8, sources: { map: { type: 'vector', tiles } }, layers: [layer] },
+      json: { version: 8, glyphs, sources: { map: { type: 'vector', tiles } }, layers: [layer] },
     });
   });
-  await page.goto('/');
+  await page.goto('/?stop=S3003');
   await expect(summary(page)).toContainText('버스 3대');
+  await wait(2_000);
+  await page.getByRole('button', { name: '정류장 닫기' }).click();
+  await expect(page.locator('h1')).toHaveCount(0);
+  await page.locator('canvas').click({ position: CENTRE_BESIDE_PANEL });
+  await expect(page).toHaveURL(/\?stop=S3003$/);
 });
 
 test('keeps a chosen route real, every 5 seconds', async ({ page }) => {
@@ -78,13 +84,27 @@ test('shows arrivals at a stop, and goes back', async ({ page }) => {
   await page.goto('/?route=R100');
   await page.getByRole('button', { name: /^100번길 4/ }).click();
   await expect(page).toHaveURL(/\?route=R100&stop=S1003$/);
-  const rows = page.locator('.details ul .row');
-  await expect(rows).toHaveCount(2);
-  await expect(rows.nth(0)).toContainText('곧 도착');
-  await expect(rows.nth(1)).toContainText('6분 · 4정거장 전');
-  await expect(rows.nth(1)).toContainText('저상버스');
+  const chosen = page.getByRole('region', { name: '100번 도착 정보' });
+  const announced = chosen.getByRole('button', { name: /^6분 · 4정거장 전/ });
+  await expect(announced).toContainText('저상버스');
+  const others = page.locator('.details ul .row');
+  await expect(others).toHaveCount(1);
+  await expect(others).toContainText('곧 도착');
   await page.goBack();
   await expect(page.locator('h1')).toContainText('서쪽 종점 ↔ 동쪽 종점');
+});
+
+test('keeps the chosen route only at stops it serves', async ({ page }) => {
+  await page.goto('/?route=R100');
+  await expect(page.locator('h1')).toContainText('서쪽 종점 ↔ 동쪽 종점');
+  await page.getByRole('searchbox').fill('100번길 5');
+  await page.locator('.details .row').first().click();
+  await expect(page).toHaveURL(/\?route=R100&stop=S1004$/);
+  await page.getByRole('searchbox').fill('300번길 5');
+  await page.locator('.details .row').first().click();
+  await expect(page).toHaveURL(/\?stop=S3004$/);
+  await expect(page.locator('.details ul .row')).toHaveCount(2);
+  await expect(page.locator('.badges button')).toHaveText(['300']);
 });
 
 test('opens a stop by clicking it on the map', async ({ page }) => {

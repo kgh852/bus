@@ -203,6 +203,33 @@ h1 small,
   min-width: 0;
 }
 
+.next {
+  border-bottom: 1px solid var(--line);
+}
+
+.next p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px 4px;
+}
+
+.next li:first-child .row {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  padding: 0 8px 8px;
+}
+
+.badges button {
+  padding: 0 4px;
+}
+
 .close {
   flex: none;
   font-size: 14px;
