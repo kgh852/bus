@@ -53,7 +53,7 @@ Login, alerts, delay statistics, stored position history, other cities, route pl
 |---|---|
 | Open the page | Every running bus. Estimated ones are drawn lighter. |
 | Click a bus or pick a route | Its stops and line appear, other buses fade, positions are real and refresh every 5 seconds |
-| Click or search a stop | Every route that stops there. Arrivals: route, minutes, stops left, low-floor bus or not, refreshed every 30 seconds and counted down in between; then the routes with no bus coming |
+| Click or search a stop | Every route that stops there. Arrivals: route, minutes, stops left, time of arrival in Korean time (none when under a minute away), low-floor bus or not, refreshed every 30 seconds and counted down in between; then the routes with no bus coming |
 | The same with a route chosen | That route first: its next four buses and how far apart they are now. The route stays chosen only if it stops there |
 | Zoom | All stops as dots from zoom 12.5 and with names from 13; stops of the chosen route from 10 and 10.5. Names that would overlap are left out |
 | Click an arrival | The map moves to that vehicle, matched by its number plate |
@@ -218,7 +218,7 @@ for the first minute, because it catches a red light or a clear road and carries
 bus gets the same speed. 95 % of positions were within 300 m of their route.
 
 Minutes for the buses behind the next one of a chosen route use the distance along the path at 7 m/s and are shown
-with "약". On 2026-12-30 around 08:50, 30 arrivals more than 5 minutes away matched TAGO's own times best near that
+with "약", their time of arrival with "쯤". On 2026-12-30 around 08:50, 30 arrivals more than 5 minutes away matched TAGO's own times best near that
 speed. A bus still at the first stop is left out, and waiting at the turn is not counted.
 
 This is one weekday morning. `bus_estimate_error_meters`, the distance between the estimate and the next

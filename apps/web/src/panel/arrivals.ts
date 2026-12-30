@@ -1,5 +1,6 @@
 import type { Arrival, Route, StopArrivals } from '@bus/shared';
 import type { CatalogIndex } from '../api/catalog.js';
+import { arrivalClock, isSoon } from './clock.js';
 
 const OVERDUE_SECONDS = 120;
 
@@ -9,13 +10,14 @@ export interface ArrivalRow {
   plate: string | null;
   heading: string;
   text: string;
+  clock: string | null;
   lowFloor: boolean;
 }
 
 export function arrivalText(arrival: Arrival, fetchedAt: number, now: number): string {
-  const left = secondsLeft(arrival, fetchedAt, now);
-  if (arrival.stopsLeft === 0 || left < 60) return '곧 도착';
-  return `${Math.floor(left / 60)}분 · ${arrival.stopsLeft}정거장 전`;
+  const seconds = secondsLeft(arrival, fetchedAt, now);
+  if (isSoon({ seconds, stopsLeft: arrival.stopsLeft, estimated: false })) return '곧 도착';
+  return `${Math.floor(seconds / 60)}분 · ${arrival.stopsLeft}정거장 전`;
 }
 
 export function arrivalRows(
@@ -29,12 +31,14 @@ export function arrivalRows(
     .flatMap((arrival, i) => {
       const route = index.routes.get(arrival.routeId);
       if (!route) return [];
+      const seconds = secondsLeft(arrival, fetchedAt, now);
       return {
         key: `${arrival.routeId} ${arrival.plate ?? i}`,
         route,
         plate: arrival.plate,
         heading: headingAt(route, stopId),
         text: arrivalText(arrival, fetchedAt, now),
+        clock: arrivalClock({ seconds, stopsLeft: arrival.stopsLeft, estimated: false }, now),
         lowFloor: arrival.lowFloor,
       };
     });

@@ -1,6 +1,7 @@
 import type { Route } from '@bus/shared';
 import { headingAt } from './arrivals.js';
 import { Badge } from './Badge.js';
+import { arrivalClock } from './clock.js';
 import { type ComingBus, comingText, minutesApart } from './coming.js';
 
 const MOST = 4;
@@ -9,11 +10,12 @@ interface Props {
   route: Route;
   stopId: string;
   buses: ComingBus[];
+  now: number;
   note: string;
   onBus: (plate: string | null) => void;
 }
 
-export function NextBuses({ route, stopId, buses, note, onBus }: Props) {
+export function NextBuses({ route, stopId, buses, now, note, onBus }: Props) {
   const apart = minutesApart(buses);
   return (
     <section className="next" aria-label={`${route.name}번 도착 정보`}>
@@ -28,8 +30,11 @@ export function NextBuses({ route, stopId, buses, note, onBus }: Props) {
         {buses.slice(0, MOST).map((bus, i) => (
           <li key={bus.plate ?? i}>
             <button type="button" className="row" onClick={() => onBus(bus.plate)}>
-              {comingText(bus)}
-              {bus.lowFloor && <small>저상버스</small>}
+              <span className="grow">
+                {comingText(bus)}
+                {bus.lowFloor && <small>저상버스</small>}
+              </span>
+              <span className="clock">{arrivalClock(bus, now)}</span>
             </button>
           </li>
         ))}

@@ -2,9 +2,12 @@ import type { Route } from '@bus/shared';
 import { routeColor } from '../map/colors.js';
 
 export function Badge({ route }: { route: Route }) {
+  const [name, ...detail] = route.name.split(/(?=\()/);
   return (
     <span className="badge" data-color={routeColor(route.type)} ref={paint}>
-      {route.name}
+      {name}
+      {detail.length > 0 && <wbr />}
+      {detail}
     </span>
   );
 }

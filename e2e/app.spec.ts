@@ -87,11 +87,41 @@ test('shows arrivals at a stop, and goes back', async ({ page }) => {
   const chosen = page.getByRole('region', { name: '100번 도착 정보' });
   const announced = chosen.getByRole('button', { name: /^6분 · 4정거장 전/ });
   await expect(announced).toContainText('저상버스');
+  await expect(announced).toContainText(/오[전후] \d{1,2}:\d{2} 도착$/);
   const others = page.locator('.details ul .row');
   await expect(others).toHaveCount(1);
   await expect(others).toContainText('곧 도착');
   await page.goBack();
   await expect(page.locator('h1')).toContainText('서쪽 종점 ↔ 동쪽 종점');
+});
+
+test('keeps arrivals on one line and in one column beside a long route name', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.route('**/api/catalog*', async (route) => {
+    const response = await route.fetch();
+    const catalog = await response.json();
+    for (const one of catalog.routes) if (one.id === 'R100') one.name = 'BRT일반(5000)';
+    await route.fulfill({ response, json: catalog });
+  });
+  await page.goto('/?stop=S1003');
+  const texts = page.locator('.details ul .row b');
+  await expect(texts).toHaveCount(2);
+  await texts.last().evaluate((text) => (text.textContent = '21분 · 19정거장 전'));
+  const boxes = await texts.evaluateAll((all) =>
+    all.map((text) => ({
+      left: text.getBoundingClientRect().left,
+      lines: text.getClientRects().length,
+    })),
+  );
+  expect(boxes.map((box) => box.lines)).toEqual([1, 1]);
+  expect(boxes[0]?.left).toBe(boxes[1]?.left);
+  const small = page.locator('.details ul .row small').first();
+  expect((await small.boundingBox())?.height).toBeLessThan(25);
+  const overlap = await texts.last().evaluate((text) => {
+    const clock = text.closest('.row')?.querySelector('.clock');
+    return text.getBoundingClientRect().right - (clock?.getBoundingClientRect().left ?? 0);
+  });
+  expect(overlap).toBeLessThan(0);
 });
 
 test('keeps the chosen route only at stops it serves', async ({ page }) => {

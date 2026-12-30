@@ -48,6 +48,16 @@ it('sorts by time and says where the bus is heading', () => {
   ]);
 });
 
+it('says when each bus arrives', () => {
+  const index = indexCatalog(catalog());
+  const fetchedAt = Date.parse('2026-12-30T15:36:10+09:00');
+  const board = { stopId: 's1', fetchedAt, arrivals: [arrival(30, 1), arrival(360, 4)] };
+  expect(arrivalRows(board, index, fetchedAt).map((row) => row.clock)).toEqual([
+    null,
+    '오후 3:42 도착',
+  ]);
+});
+
 it('drops a bus that should have come over two minutes ago', () => {
   const index = indexCatalog(catalog());
   const board = { stopId: 's1', fetchedAt: NOW, arrivals: [arrival(60, 1), arrival(600, 6)] };

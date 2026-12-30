@@ -50,6 +50,7 @@ export function StopPanel({ stop, route, index, view, onArrival, onRoute, onClos
           route={chosen}
           stopId={stop.id}
           buses={comingBuses(chosen, stop.id, index, view.positions.get(chosen.id), arrivals, now)}
+          now={now}
           note={note}
           onBus={(plate) => onArrival({ route: chosen, plate })}
         />
@@ -62,7 +63,10 @@ export function StopPanel({ stop, route, index, view, onArrival, onRoute, onClos
             <button type="button" className="row" onClick={() => onArrival(row)}>
               <Badge route={row.route} />
               <span className="grow">
-                <b>{row.text}</b>
+                <span className="line">
+                  <b>{row.text}</b>
+                  <span className="clock">{row.clock}</span>
+                </span>
                 <small>
                   {row.heading} 방면{row.lowFloor && ' · 저상버스'}
                 </small>
