@@ -14,7 +14,7 @@ const fix = (plate: string, metres: number, fetchedAt = NOW) => ({
   fetchedAt,
 });
 const live = (...buses: ReturnType<typeof fix>[]) => ({ ...positions('r1', 0, NOW), buses });
-const arrival = (plate: string, seconds: number, stopsLeft: number): Arrival => ({
+const arrival = (plate: string | null, seconds: number, stopsLeft: number): Arrival => ({
   routeId: 'r1',
   plate,
   seconds,
@@ -40,6 +40,23 @@ it('adds the buses behind the announced one, from their positions', () => {
   ]);
   expect(buses[0]?.seconds).toBe(90);
   expect(buses[1]?.seconds).toBeCloseTo(600, -1);
+});
+
+it('shows a bus announced without a plate once', () => {
+  const both = live(fix('a', 4_300), fix('b', 800));
+  const plates = (...arrivals: Arrival[]) =>
+    coming(both, board(...arrivals)).map((bus) => bus.plate);
+  expect(plates(arrival(null, 90, 1))).toEqual([null, 'b']);
+  expect(plates(arrival(null, 90, 2))).toEqual([null, 'b']);
+  expect(plates(arrival(null, 90, 1), arrival(null, 600, 5))).toEqual([null, null]);
+  expect(plates(arrival('a', 90, 1), arrival(null, 600, 5))).toEqual(['a', null]);
+});
+
+it('keeps other buses when the one without a plate has no position or has passed', () => {
+  const far = live(fix('b', 800));
+  const plates = (one: Arrival) => coming(far, board(one)).map((bus) => bus.plate);
+  expect(plates(arrival(null, 90, 1))).toEqual([null, 'b']);
+  expect(plates(arrival(null, 0, 0))).toEqual(['b']);
 });
 
 it('counts both kinds down', () => {

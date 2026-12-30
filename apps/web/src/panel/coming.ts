@@ -6,6 +6,7 @@ import { type Eta, isSoon } from './clock.js';
 const METRES_PER_SECOND = 7;
 const TERMINAL_METRES = 50;
 const OLD_POSITIONS_MS = 120_000;
+const SAME_BUS_STOPS = 3;
 
 export interface ComingBus extends Eta {
   plate: string | null;
@@ -42,6 +43,7 @@ export function comingBuses(
   const behind = estimatedBuses(route, stopId, index, positions, now).filter(
     (bus) => !known.has(bus.plate),
   );
+  for (const bus of announced) if (bus.plate === null) leaveOutSame(bus, behind);
   return [...announced, ...behind].sort((a, b) => a.seconds - b.seconds);
 }
 
@@ -57,6 +59,14 @@ export function minutesApart(buses: ComingBus[]): number | null {
   const last = buses.at(-1);
   if (!first || !last || buses.length < 2) return null;
   return Math.max(1, Math.round((last.seconds - first.seconds) / (buses.length - 1) / 60));
+}
+
+function leaveOutSame(announced: ComingBus, estimated: ComingBus[]): void {
+  const apart = (bus: ComingBus) => Math.abs(bus.stopsLeft - announced.stopsLeft);
+  const [closest] = estimated.toSorted((a, b) => apart(a) - apart(b));
+  if (closest && apart(closest) <= SAME_BUS_STOPS) {
+    estimated.splice(estimated.indexOf(closest), 1);
+  }
 }
 
 function estimatedBuses(

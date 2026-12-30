@@ -84,7 +84,7 @@ Measured on 2026-12-29 between about 10:20 and 11:10, from the owner's PC:
 | The stop number (`nodeord`) of a bus is often missing from the route's stop list, and can be hundreds of metres from its coordinates | It tells the direction only; the coordinates tell the position |
 | One stop list covers both directions, with gaps in its numbers | A route is one path, there and back |
 | `arrtime` is in seconds. `0` with 0 stops left is a bus that has passed: all 22 found on 2026-12-30 were 293 m to 3.2 km beyond the stop | Left out |
-| Arrivals name only the next bus of a route, rarely two | The buses behind it are worked out from their positions |
+| Arrivals name only the next bus of a route, rarely two | The buses behind it are worked out from their positions. An arrival may come without a plate; then the bus with the closest number of stops left, at most 3 off, is taken for the same one |
 | `GetRouteInfoIem` has headways for Saturday and Sunday, but the weekday one is missing for 167 of 169 routes and 0 for the other two (2026-12-30) | Not used. The page shows how far apart the coming buses are now |
 
 Not known yet: when the daily limit resets, and whether a higher limit will be granted.
