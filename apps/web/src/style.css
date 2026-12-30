@@ -203,6 +203,19 @@ h1 small,
   min-width: 0;
 }
 
+.line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.clock {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
 .next {
   border-bottom: 1px solid var(--line);
 }
@@ -245,6 +258,22 @@ h1 small,
   font-weight: 700;
   text-align: center;
   color: #ffffff;
+}
+
+.row .badge {
+  width: 62px;
+  padding-inline: 2px;
+  line-height: 1.25;
+  word-break: keep-all;
+}
+
+.row b {
+  white-space: nowrap;
+}
+
+.row small {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .empty,

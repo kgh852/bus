@@ -1,16 +1,14 @@
 import { place, type Route, type RoutePositions, type StopArrivals } from '@bus/shared';
 import type { CatalogIndex } from '../api/catalog.js';
 import { hasPassed, isOverdue, secondsLeft } from './arrivals.js';
+import { type Eta, isSoon } from './clock.js';
 
 const METRES_PER_SECOND = 7;
 const TERMINAL_METRES = 50;
 const OLD_POSITIONS_MS = 120_000;
 
-export interface ComingBus {
+export interface ComingBus extends Eta {
   plate: string | null;
-  seconds: number;
-  stopsLeft: number;
-  estimated: boolean;
   lowFloor: boolean;
 }
 
@@ -47,12 +45,9 @@ export function comingBuses(
   return [...announced, ...behind].sort((a, b) => a.seconds - b.seconds);
 }
 
-export function comingText({
-  seconds,
-  stopsLeft,
-  estimated,
-}: Omit<ComingBus, 'plate' | 'lowFloor'>): string {
-  if (!estimated && (stopsLeft === 0 || seconds < 60)) return '곧 도착';
+export function comingText(eta: Eta): string {
+  if (isSoon(eta)) return '곧 도착';
+  const { seconds, stopsLeft, estimated } = eta;
   const minutes = Math.max(1, Math.floor(seconds / 60));
   return `${estimated ? '약 ' : ''}${minutes}분 · ${stopsLeft}정거장 전`;
 }
